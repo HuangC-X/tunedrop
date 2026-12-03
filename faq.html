@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="TuneDrop FAQ and feedback — answers about DRM-free FLAC, WAV and MP3 downloads, your library, licensing, and a form to tell us what to improve." />
+    <link rel="canonical" href="https://huangc-x.github.io/tunedrop/faq.html" />
+    <meta name="theme-color" content="#08090e" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23c8ff3d'/%3E%3Cpath d='M9 17.5V10.5l9-2v7' stroke='%23111502' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='7.5' cy='18' r='2.2' fill='%23111502'/%3E%3Ccircle cx='16.5' cy='16' r='2.2' fill='%23111502'/%3E%3C/svg%3E" />
+    <title>FAQ &amp; Feedback | TuneDrop</title>
+    <style>
+      :root {
+        --bg: #08090e; --surface: rgba(20, 22, 34, 0.84); --surface-solid: #141622;
+        --surface-2: rgba(31, 35, 52, 0.9); --line: rgba(235, 238, 255, 0.08);
+        --line-strong: rgba(235, 238, 255, 0.18); --text: #f5f7fc; --text-2: #a8aec4;
+        --text-3: #767d96; --accent: #c8ff3d; --accent-hover: #d8ff6e;
+        --accent-soft: rgba(200, 255, 61, 0.14); --accent-ink: #111502;
+        --cyan: #5ce1e6; --error: #ff8f80; --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; color: var(--text); min-height: 100vh;
+        background: radial-gradient(900px 460px at 12% -6%, rgba(200, 255, 61, 0.08), transparent 60%),
+          radial-gradient(760px 420px at 88% 4%, rgba(92, 225, 230, 0.06), transparent 60%), var(--bg);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, p { margin: 0; }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; background: none; border: none; padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+      header.site { position: sticky; top: 0; z-index: 40; background: rgba(8, 9, 14, 0.78); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+      .header-in { display: flex; align-items: center; gap: 32px; height: 66px; }
+      .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+      .brand-name { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+      nav.main { display: flex; gap: 24px; margin-left: 4px; }
+      nav.main a { font-size: 14px; font-weight: 500; color: var(--text-2); padding: 8px 0; transition: color 160ms var(--ease); }
+      nav.main a:hover { color: var(--text); }
+      nav.main a.active { color: var(--accent); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-ghost { background: rgba(255,255,255,0.02); border: 1px solid var(--line-strong); color: var(--text); }
+      .btn-ghost:hover { border-color: var(--text-2); background: rgba(255,255,255,0.05); }
+      main { padding: 56px 0 90px; }
+      .eyebrow { display: inline-flex; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(200, 255, 61, 0.22); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+      h1 { font-size: 40px; line-height: 1.14; font-weight: 600; letter-spacing: -0.025em; max-width: 620px; }
+      .sub { margin-top: 16px; font-size: 16px; color: var(--text-2); max-width: 560px; }
+      .layout { display: grid; grid-template-columns: 7fr 5fr; gap: 36px; margin-top: 44px; align-items: start; }
+      h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+      .section-sub { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+      .search-bar { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; height: 50px; padding: 0 16px; margin-top: 20px; }
+      .search-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+      .search-bar input { flex: 1; min-width: 0; background: none; border: none; outline: none; font-size: 15px; color: var(--text); height: 100%; }
+      .search-bar input::placeholder { color: var(--text-3); }
+      .faq-group { margin-top: 30px; }
+      .faq-group h3 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+      details.qa { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+      details.qa[open] { border-color: var(--line-strong); }
+      details.qa summary { list-style: none; cursor: pointer; padding: 16px 18px; font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+      details.qa summary::-webkit-details-marker { display: none; }
+      details.qa summary::after { content: "+"; color: var(--accent); font-size: 20px; font-weight: 500; flex-shrink: 0; }
+      details.qa[open] summary::after { content: "−"; }
+      details.qa .answer { padding: 0 18px 18px; font-size: 14px; color: var(--text-2); line-height: 1.6; }
+      details.qa .answer a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .no-results { display: none; border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--surface); font-size: 14px; color: var(--text-2); margin-top: 20px; }
+      .panel { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; position: sticky; top: 92px; }
+      .field { display: grid; gap: 7px; margin-top: 16px; }
+      .field label { font-size: 13px; font-weight: 500; color: var(--text-2); }
+      .field input, .field select, .field textarea { border-radius: 10px; background: var(--bg); border: 1px solid var(--line-strong); padding: 0 14px; font-size: 15px; color: var(--text); outline: none; width: 100%; }
+      .field input, .field select { height: 44px; }
+      .field textarea { padding: 12px 14px; min-height: 110px; resize: vertical; }
+      .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+      .field .err { font-size: 12px; color: var(--error); display: none; }
+      .field.invalid input, .field.invalid textarea { border-color: var(--error); }
+      .field.invalid .err { display: block; }
+      .stars { display: flex; gap: 6px; }
+      .stars button { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line-strong); color: var(--text-3); font-size: 18px; line-height: 1; }
+      .stars button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+      .form-note { font-size: 12px; color: var(--text-3); margin-top: 14px; line-height: 1.5; }
+      .success { display: none; margin-top: 18px; border: 1px solid rgba(200, 255, 61, 0.35); background: var(--accent-soft); border-radius: 12px; padding: 16px; font-size: 14px; }
+      .success.show { display: block; }
+      .success strong { color: var(--accent); }
+      .saved { margin-top: 18px; }
+      .saved h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+      .saved-item { border-top: 1px solid var(--line); padding: 10px 0; font-size: 13px; color: var(--text-2); }
+      .saved-item strong { color: var(--text); }
+      footer.site { border-top: 1px solid var(--line); padding: 36px 0 48px; }
+      .footer-in { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+      .footer-in nav { display: flex; gap: 20px; flex-wrap: wrap; }
+      .footer-in a:hover { color: var(--text); }
+      @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .panel { position: static; } }
+      @media (max-width: 680px) { .wrap { padding: 0 18px; } nav.main { display: none; } h1 { font-size: 32px; } }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <a href="index.html" class="brand" aria-label="TuneDrop home">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#c8ff3d" /><path d="M9 17.5V10.5l9-2v7" stroke="#111502" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="7.5" cy="18" r="2.2" fill="#111502" /><circle cx="16.5" cy="16" r="2.2" fill="#111502" /></svg>
+          <span class="brand-name">TuneDrop</span>
+        </a>
+        <nav class="main" aria-label="Main navigation">
+          <a href="index.html#catalog">Catalog</a>
+          <a href="index.html#formats">Formats</a>
+          <a href="faq.html" class="active">FAQ</a>
+          <a href="checklist.html">Checklist</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="eyebrow">Help &amp; Feedback</span>
+      <h1>Questions, answered. Feedback, welcome.</h1>
+      <p class="sub">Everything about buying, downloading and keeping your TuneDrop music — and a direct line to tell us what should be better.</p>
+
+      <div class="layout">
+        <section aria-label="Frequently asked questions">
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-sub">Search the answers, or open a question to read more.</p>
+          <div class="search-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="faq-search" placeholder="Search questions, e.g. FLAC, refund, licence..." aria-label="Search frequently asked questions" />
+          </div>
+          <div class="no-results" id="faq-empty">No question matches that search yet. Try a shorter word, or send it through the feedback form — we read every message.</div>
+
+          <div class="faq-group">
+            <h3>Buying &amp; Downloads</h3>
+            <details class="qa" open>
+              <summary>What do I get when I buy a track?</summary>
+              <p class="answer">You own the track forever. Every purchase unlocks all three DRM-free formats — FLAC 24-bit, WAV and MP3 320 — in <a href="index.html#library">your permanent library</a>, ready to download as many times as you need. There is no subscription and no streaming lock-in.</p>
+            </details>
+            <details class="qa">
+              <summary>Can I preview a track before buying?</summary>
+              <p class="answer">Yes. Every track in the <a href="index.html#catalog">catalog</a> has a free preview in the player at the bottom of the page, including an A–B loop so DJs can check transitions before they commit.</p>
+            </details>
+            <details class="qa">
+              <summary>How do refunds work?</summary>
+              <p class="answer">If a file is corrupted or the wrong track was delivered, contact Studio Support through the feedback form and we will replace the file or refund the purchase. Because downloads cannot be “returned”, please preview carefully before buying.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3>Formats &amp; Quality</h3>
+            <details class="qa">
+              <summary>FLAC, WAV or MP3 — which should I download?</summary>
+              <p class="answer">FLAC 24-bit is our recommendation: it is bit-perfect lossless and about half the size of WAV. Choose WAV if your CDJ or sampler loads uncompressed files fastest, and MP3 320 for phones and small players. Our <a href="index.html#formats">format guide</a> compares storage for a whole crate.</p>
+            </details>
+            <details class="qa">
+              <summary>Do files include tags and cover art?</summary>
+              <p class="answer">Yes. Files carry full metadata — title, artist, BPM, Camelot key and embedded cover art — so Rekordbox, Serato, Traktor and Roon can read them without extra tagging work.</p>
+            </details>
+            <details class="qa">
+              <summary>What do the Camelot keys like “8A” mean?</summary>
+              <p class="answer">Camelot keys label each track’s musical key so DJs can mix harmonically. Tracks with the same number, or one step either side, usually blend smoothly. Click any key pill in the catalog to find matching tracks.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3>Library, Licence &amp; Artists</h3>
+            <details class="qa">
+              <summary>Can I play TuneDrop tracks in a DJ set or stream?</summary>
+              <p class="answer">Yes — purchases include public performance in DJ sets and livestreams. Using a track inside a commercial video, advert or game needs a separate sync licence; message the artist through Studio Chat and they can quote you directly.</p>
+            </details>
+            <details class="qa">
+              <summary>How much do artists earn?</summary>
+              <p class="answer">Artists keep 88% of every sale. TuneDrop takes a small cut only to cover payment processing and hosting, which is why buying here supports musicians far more than a stream does.</p>
+            </details>
+            <details class="qa">
+              <summary>Can I talk to an artist about stems or mastering?</summary>
+              <p class="answer">Yes. Open Studio Chat from the home page and message Kaelen Voss, Nadia Lin, Sora Takahashi or Studio Support about stems, licensing and mastering notes.</p>
+            </details>
+          </div>
+        </section>
+
+        <aside class="panel" aria-label="Feedback form">
+          <h2>Send Feedback</h2>
+          <p class="section-sub">Found a bug, missing a feature, or just want to say a track moved you? Tell us here.</p>
+          <form id="feedback-form" novalidate>
+            <div class="field" id="f-name">
+              <label for="fb-name">Your name</label>
+              <input type="text" id="fb-name" autocomplete="name" placeholder="Alex Chen" />
+              <span class="err">Please add your name.</span>
+            </div>
+            <div class="field" id="f-email">
+              <label for="fb-email">Email</label>
+              <input type="email" id="fb-email" autocomplete="email" placeholder="alex@studio.audio" />
+              <span class="err">Please add a valid email so we can reply.</span>
+            </div>
+            <div class="field">
+              <label for="fb-category">Topic</label>
+              <select id="fb-category">
+                <option>General feedback</option>
+                <option>Bug report</option>
+                <option>Feature request</option>
+                <option>Catalog &amp; music</option>
+                <option>Artist question</option>
+                <option>Order &amp; downloads</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>How was your experience?</label>
+              <div class="stars" id="fb-stars" role="radiogroup" aria-label="Rate your experience from 1 to 5">
+                <button type="button" data-rating="1" aria-label="1 star">★</button>
+                <button type="button" data-rating="2" aria-label="2 stars">★</button>
+                <button type="button" data-rating="3" aria-label="3 stars">★</button>
+                <button type="button" data-rating="4" aria-label="4 stars">★</button>
+                <button type="button" data-rating="5" aria-label="5 stars">★</button>
+              </div>
+            </div>
+            <div class="field" id="f-message">
+              <label for="fb-message">Message</label>
+              <textarea id="fb-message" placeholder="What happened, what did you expect, and what would make TuneDrop better?"></textarea>
+              <span class="err">Please write a short message (at least 10 characters).</span>
+            </div>
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Feedback</button>
+            </div>
+            <p class="form-note">This demo page saves feedback in your browser on this device, so you can see exactly what was sent. Nothing is uploaded.</p>
+          </form>
+          <div class="success" id="fb-success" role="status"></div>
+          <div class="saved" id="fb-saved"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="wrap footer-in">
+        <span>© 2026 TuneDrop · 100% DRM-Free Audio</span>
+        <nav aria-label="Footer">
+          <a href="index.html#catalog">Catalog</a>
+          <a href="checklist.html">Checklist</a>
+          <a href="blog.html">Blog</a>
+          <a href="index.html#library">Library</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var search = document.getElementById("faq-search");
+        var empty = document.getElementById("faq-empty");
+        var items = Array.prototype.slice.call(document.querySelectorAll("details.qa"));
+        search.addEventListener("input", function () {
+          var q = search.value.trim().toLowerCase();
+          var visible = 0;
+          items.forEach(function (item) {
+            var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+            item.style.display = hit ? "" : "none";
+            if (hit) { visible++; if (q) item.open = true; }
+          });
+          document.querySelectorAll(".faq-group").forEach(function (group) {
+            var any = Array.prototype.some.call(group.querySelectorAll("details.qa"), function (i) { return i.style.display !== "none"; });
+            group.style.display = any ? "" : "none";
+          });
+          empty.style.display = visible ? "none" : "block";
+        });
+
+        var rating = 0;
+        var starBtns = Array.prototype.slice.call(document.querySelectorAll("#fb-stars button"));
+        function paintStars() {
+          starBtns.forEach(function (b) { b.classList.toggle("on", Number(b.dataset.rating) <= rating); });
+        }
+        starBtns.forEach(function (b) {
+          b.addEventListener("click", function () { rating = Number(b.dataset.rating); paintStars(); });
+        });
+
+        var KEY = "tunedrop-feedback";
+        function loadSaved() {
+          try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+        }
+        function renderSaved() {
+          var box = document.getElementById("fb-saved");
+          var list = loadSaved();
+          if (!list.length) { box.innerHTML = ""; return; }
+          box.innerHTML = "<h3>Feedback saved on this device</h3>" + list.slice(0, 3).map(function (f) {
+            return '<div class="saved-item"><strong>' + f.ref + "</strong> · " + f.category + (f.rating ? " · " + f.rating + "/5" : "") + "<br>" + f.message + "</div>";
+          }).join("");
+        }
+        renderSaved();
+
+        function setInvalid(id, bad) { document.getElementById(id).classList.toggle("invalid", bad); return !bad; }
+        document.getElementById("feedback-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("fb-name").value.trim();
+          var email = document.getElementById("fb-email").value.trim();
+          var message = document.getElementById("fb-message").value.trim();
+          var ok = setInvalid("f-name", !name);
+          ok = setInvalid("f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+          ok = setInvalid("f-message", message.length < 10) && ok;
+          if (!ok) return;
+          var ref = "TD-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+          var entry = { ref: ref, name: name, email: email, category: document.getElementById("fb-category").value, rating: rating, message: message.replace(/</g, "&lt;"), at: new Date().toISOString() };
+          var list = loadSaved(); list.unshift(entry);
+          try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, 10))); } catch (err) {}
+          var box = document.getElementById("fb-success");
+          box.innerHTML = "<strong>Thank you, " + name.replace(/</g, "&lt;") + ".</strong> Your feedback was saved with reference " + ref + ". We reply to " + email.replace(/</g, "&lt;") + " when a follow-up is needed.";
+          box.classList.add("show");
+          renderSaved();
+          e.target.reset(); rating = 0; paintStars();
+        });
+      })();
+    </script>
+  </body>
+</html>
