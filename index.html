@@ -315,8 +315,10 @@
       .step .btn { margin-top: 18px; }
 
       .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-      .price-card { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--surface); display: flex; flex-direction: column; }
-      .price-card.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(200, 255, 61, 0.2); }
+      .price-card { position: relative; border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--surface); display: flex; flex-direction: column; cursor: pointer; transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), background-color 160ms var(--ease); }
+      .price-card:hover { border-color: var(--line-strong); }
+      .price-card.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(200, 255, 61, 0.2); background: linear-gradient(165deg, rgba(200, 255, 61, 0.07), var(--surface)); }
+      .price-card.highlight::after { content: "Selected"; position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); padding: 3px 8px; border-radius: 6px; }
       .price-name { font-size: 14px; font-weight: 600; color: var(--text-2); }
       .price-amount { font-size: 32px; font-weight: 600; margin-top: 10px; letter-spacing: -0.02em; }
       .price-card.highlight .price-amount { color: var(--accent); }
@@ -338,7 +340,11 @@
       .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
       .calc-box {
         background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+        cursor: pointer; transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease), background-color 160ms var(--ease);
       }
+      .calc-box:hover { border-color: var(--line-strong); }
+      .calc-box.selected { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(200, 255, 61, 0.2); background: rgba(200, 255, 61, 0.07); }
+      .calc-box.selected .calc-fmt { color: var(--accent); }
       .calc-fmt { font-size: 13px; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; }
       .calc-fmt span { color: var(--text-3); font-weight: 400; font-size: 12px; }
       .calc-size { font-size: 20px; font-weight: 600; color: var(--accent); margin-top: 6px; }
@@ -704,12 +710,12 @@
         <div class="section-head">
           <div>
             <h2>Formats &amp; Storage</h2>
-            <p class="section-sub">Every purchase unlocks all three DRM-free formats in your permanent library.</p>
+            <p class="section-sub">Every purchase unlocks all three DRM-free formats in your permanent library. Click a format to compare its storage below.</p>
           </div>
         </div>
 
         <div class="pricing">
-          <div class="price-card">
+          <div class="price-card" data-format="mp3" role="button" tabindex="0" aria-pressed="false" aria-label="Select MP3 320 kbps format">
             <div class="price-name">MP3 320 kbps</div>
             <div class="price-amount tnum">320 kbps</div>
             <div class="price-per">CBR Stereo · Universal Compatibility</div>
@@ -718,7 +724,7 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Full ID3v2.4 &amp; embedded cover art</li>
             </ul>
           </div>
-          <div class="price-card highlight">
+          <div class="price-card highlight" data-format="flac" role="button" tabindex="0" aria-pressed="true" aria-label="Select FLAC 24-bit format">
             <div class="price-name">FLAC 24-bit / 96 kHz</div>
             <div class="price-amount tnum">Lossless</div>
             <div class="price-per">Bit-perfect studio master · Recommended</div>
@@ -727,7 +733,7 @@
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Native Rekordbox, Serato &amp; Roon tags</li>
             </ul>
           </div>
-          <div class="price-card">
+          <div class="price-card" data-format="wav" role="button" tabindex="0" aria-pressed="false" aria-label="Select WAV 24-bit format">
             <div class="price-name">WAV 24-bit PCM</div>
             <div class="price-amount tnum">Uncompressed</div>
             <div class="price-per">Zero decoding overhead for DJs &amp; DAWs</div>
@@ -1076,6 +1082,7 @@
         ];
 
         const state = {
+          selectedFormat: "flac",
           genre: "All",
           search: "",
           mixAnchorId: null,
@@ -1589,6 +1596,17 @@
           }).join("");
         }
 
+        function selectFormat(fmt) {
+          if (!fmt) return;
+          state.selectedFormat = fmt;
+          document.querySelectorAll(".price-card[data-format]").forEach(card => {
+            const active = card.dataset.format === fmt;
+            card.classList.toggle("highlight", active);
+            card.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          renderCalc();
+        }
+
         function renderCalc() {
           const count = parseInt(document.getElementById("calc-tracks").value, 10) || 40;
           document.getElementById("calc-tracks-val").textContent = count;
@@ -1596,18 +1614,20 @@
           const mp3GB = ((count * avgMin * 2.4) / 1024).toFixed(2);
           const flacGB = ((count * avgMin * 18.5) / 1024).toFixed(2);
           const wavGB = ((count * avgMin * 30.2) / 1024).toFixed(2);
+          const sel = fmt => state.selectedFormat === fmt ? " selected" : "";
+          const pressed = fmt => state.selectedFormat === fmt ? "true" : "false";
           document.getElementById("calc-grid").innerHTML = `
-            <div class="calc-box">
+            <div class="calc-box${sel("mp3")}" data-format="mp3" role="button" tabindex="0" aria-pressed="${pressed("mp3")}" aria-label="Select MP3 320 kbps format">
               <div class="calc-fmt">MP3 320 kbps <span>~2.4 MB/min</span></div>
               <div class="calc-size tnum">${mp3GB} GB</div>
               <div class="calc-tip">Fits on any phone or backup drive</div>
             </div>
-            <div class="calc-box">
+            <div class="calc-box${sel("flac")}" data-format="flac" role="button" tabindex="0" aria-pressed="${pressed("flac")}" aria-label="Select FLAC 24-bit format">
               <div class="calc-fmt">FLAC 24-bit <span>~18.5 MB/min</span></div>
               <div class="calc-size tnum">${flacGB} GB</div>
               <div class="calc-tip">Best balance for DJ USB &amp; archiving</div>
             </div>
-            <div class="calc-box">
+            <div class="calc-box${sel("wav")}" data-format="wav" role="button" tabindex="0" aria-pressed="${pressed("wav")}" aria-label="Select WAV 24-bit format">
               <div class="calc-fmt">WAV 24-bit <span>~30.2 MB/min</span></div>
               <div class="calc-size tnum">${wavGB} GB</div>
               <div class="calc-tip">Zero-decode load on older CDJs</div>
@@ -1992,6 +2012,21 @@
         });
 
         document.getElementById("calc-tracks").addEventListener("input", renderCalc);
+        document.querySelectorAll(".price-card[data-format]").forEach(card => {
+          card.addEventListener("click", () => selectFormat(card.dataset.format));
+          card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectFormat(card.dataset.format); }
+          });
+        });
+        const calcGrid = document.getElementById("calc-grid");
+        calcGrid.addEventListener("click", e => {
+          const box = e.target.closest(".calc-box[data-format]");
+          if (box) selectFormat(box.dataset.format);
+        });
+        calcGrid.addEventListener("keydown", e => {
+          const box = e.target.closest(".calc-box[data-format]");
+          if (box && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); selectFormat(box.dataset.format); }
+        });
 
         document.getElementById("player-play-btn").addEventListener("click", () => {
           if (state.playingId) togglePlay(state.playingId);
