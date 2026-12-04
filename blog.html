@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="The TuneDrop blog — guides to FLAC, WAV and MP3, harmonic mixing with Camelot keys, artist stories and news from the DRM-free music store." />
+    <meta name="description" content="The TuneDrop blog, organised into two topics: music formats and DJ mixing. Each topic starts from a cornerstone guide, then goes deeper article by article." />
     <link rel="canonical" href="https://huangc-x.github.io/tunedrop/blog.html" />
     <meta name="theme-color" content="#08090e" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23c8ff3d'/%3E%3Cpath d='M9 17.5V10.5l9-2v7' stroke='%23111502' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='7.5' cy='18' r='2.2' fill='%23111502'/%3E%3Ccircle cx='16.5' cy='16' r='2.2' fill='%23111502'/%3E%3C/svg%3E" />
@@ -47,7 +47,7 @@
       main { padding: 56px 0 90px; }
       .eyebrow { display: inline-flex; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(200, 255, 61, 0.22); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
       h1 { font-size: 40px; line-height: 1.14; font-weight: 600; letter-spacing: -0.025em; max-width: 620px; }
-      .sub { margin-top: 16px; font-size: 16px; color: var(--text-2); max-width: 560px; }
+      .sub { margin-top: 16px; font-size: 16px; color: var(--text-2); max-width: 600px; }
       .tools { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 36px; }
       .search-bar { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; height: 50px; padding: 0 16px; flex: 1; min-width: 240px; }
       .search-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -57,8 +57,16 @@
       .chip { height: 38px; padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 500; background: var(--surface); border: 1px solid var(--line); color: var(--text-2); transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease); }
       .chip:hover { border-color: var(--line-strong); color: var(--text); }
       .chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 26px; align-items: start; }
-      article.post { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; transition: transform 180ms var(--ease), border-color 180ms var(--ease); }
+      .pyramid { margin-top: 52px; }
+      .pyramid-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+      .pyramid-head h2 { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+      .pyramid-head p { font-size: 14px; color: var(--text-2); }
+      .cornerstone { margin-top: 20px; background: linear-gradient(135deg, rgba(200, 255, 61, 0.1), rgba(20, 22, 34, 0.95)); border: 1px solid rgba(200, 255, 61, 0.3); border-radius: 18px; padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+      .cornerstone .lvl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+      .cornerstone h3 { font-size: 21px; font-weight: 600; margin-top: 8px; }
+      .cornerstone p { font-size: 14px; color: var(--text-2); margin-top: 8px; max-width: 560px; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; align-items: start; }
+      article.post { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; transition: transform 180ms var(--ease), border-color 180ms var(--ease); scroll-margin-top: 90px; }
       article.post:hover { transform: translateY(-2px); border-color: var(--line-strong); }
       .post-art { height: 120px; border-radius: 12px; margin-bottom: 18px; border: 1px solid var(--line); display: flex; align-items: flex-end; padding: 14px; }
       .post-art span { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(8, 9, 14, 0.8); color: var(--accent); padding: 4px 9px; border-radius: 6px; }
@@ -74,7 +82,9 @@
       .full { display: none; font-size: 14px; color: var(--text-2); line-height: 1.65; margin-top: 12px; }
       .full p + p { margin-top: 10px; }
       article.post.open .full { display: block; }
-      .read-btn { margin-top: 16px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent); padding: 6px 0; }
+      .part-of { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-3); }
+      .part-of a { color: var(--accent); font-weight: 600; }
+      .read-btn { margin-top: 12px; align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--accent); padding: 6px 0; }
       .read-btn:hover { color: var(--accent-hover); }
       .no-results { display: none; border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--surface); font-size: 14px; color: var(--text-2); margin-top: 26px; }
       .cta { margin-top: 56px; background: linear-gradient(135deg, rgba(200, 255, 61, 0.1), rgba(20, 22, 34, 0.95)); border: 1px solid rgba(200, 255, 61, 0.25); border-radius: 18px; padding: 36px 40px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
@@ -97,114 +107,148 @@
         </a>
         <nav class="main" aria-label="Main navigation">
           <a href="index.html#catalog">Catalog</a>
-          <a href="index.html#formats">Formats</a>
-          <a href="faq.html">FAQ</a>
-          <a href="checklist.html">Checklist</a>
+          <a href="formats-guide.html">Formats Guide</a>
+          <a href="mixing-guide.html">Mixing Guide</a>
           <a href="blog.html" class="active">Blog</a>
+          <a href="faq.html">FAQ</a>
         </nav>
       </div>
     </header>
 
     <main class="wrap">
       <span class="eyebrow">TuneDrop Blog</span>
-      <h1>Guides, artist stories and notes on owning your music.</h1>
-      <p class="sub">Short, practical reads for collectors and DJs — from choosing a format to mixing two tracks that were made for each other.</p>
+      <h1>Two topics, each built like a pyramid.</h1>
+      <p class="sub">Every topic starts from one cornerstone guide — the general picture — then goes deeper: more precise articles first, detailed ones after. Pick a topic and read top-down.</p>
 
       <div class="tools">
         <div class="search-bar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           <input type="search" id="blog-search" placeholder="Search articles, e.g. FLAC, Nadia, backup..." aria-label="Search blog articles" />
         </div>
-        <div class="chips" id="blog-chips" role="tablist" aria-label="Filter blog articles">
-          <button type="button" class="chip active" data-cat="All">All</button>
-          <button type="button" class="chip" data-cat="Guides">Guides</button>
-          <button type="button" class="chip" data-cat="Mixing">Mixing</button>
-          <button type="button" class="chip" data-cat="Artists">Artists</button>
-          <button type="button" class="chip" data-cat="News">News</button>
+        <div class="chips" id="blog-chips" role="tablist" aria-label="Filter blog by topic">
+          <button type="button" class="chip active" data-cat="All">All topics</button>
+          <button type="button" class="chip" data-cat="Music Formats">Music Formats</button>
+          <button type="button" class="chip" data-cat="DJ Mixing">DJ Mixing</button>
         </div>
       </div>
 
-      <div class="grid" id="blog-grid">
-        <article class="post" data-cat="Guides">
-          <div class="post-art art-1"><span>Guides</span></div>
-          <p class="post-meta">3 Dec 2026 · 4 min read</p>
-          <h2>FLAC vs WAV vs MP3: which file should you keep?</h2>
-          <p class="excerpt">All three are yours on TuneDrop, but they suit different jobs. Here is the simple way to choose.</p>
-          <div class="full">
-            <p>FLAC and WAV hold exactly the same audio. The difference is storage: FLAC compresses the sound without losing anything, so a track takes roughly half the space. That makes FLAC 24-bit the best archive format for most listeners and DJs.</p>
-            <p>WAV still earns its place on CDJs and hardware samplers, because nothing needs decoding before playback. MP3 320 is the travel format — small, universal, and close enough for phones and car stereos.</p>
-            <p>Our advice: keep the FLAC as your master copy, export MP3s for portable players, and download WAV only for the tracks going into a live set.</p>
+      <section class="pyramid" data-topic="Music Formats" aria-label="Topic: Music Formats">
+        <div class="pyramid-head">
+          <h2>Topic 1 · Music Formats</h2>
+          <p>Cornerstone first, then precise, then detailed.</p>
+        </div>
+        <div class="cornerstone">
+          <div>
+            <p class="lvl">Cornerstone · General</p>
+            <h3>DRM-Free Music Formats: The Complete Guide</h3>
+            <p>What formats are, how FLAC, WAV and MP3 compare, and the storage and backup numbers behind the choice.</p>
           </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
+          <a href="formats-guide.html" class="btn btn-primary">Read the Guide</a>
+        </div>
+        <div class="grid">
+          <article class="post" id="post-flac-vs-wav" data-cat="Music Formats">
+            <div class="post-art art-1"><span>More precise</span></div>
+            <p class="post-meta">3 Dec 2026 · 4 min read</p>
+            <h2>FLAC vs WAV vs MP3: which file should you keep?</h2>
+            <p class="excerpt">All three are yours on TuneDrop, but they suit different jobs. Here is the simple way to choose.</p>
+            <div class="full">
+              <p>FLAC and WAV hold exactly the same audio. The difference is storage: FLAC compresses the sound without losing anything, so a track takes roughly half the space. That makes FLAC 24-bit the best archive format for most listeners and DJs.</p>
+              <p>WAV still earns its place on CDJs and hardware samplers, because nothing needs decoding before playback. MP3 320 is the travel format — small, universal, and close enough for phones and car stereos.</p>
+              <p>Our advice: keep the FLAC as your master copy, export MP3s for portable players, and download WAV only for the tracks going into a live set.</p>
+            </div>
+            <p class="part-of">Part of <a href="formats-guide.html">DRM-Free Music Formats: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
 
-        <article class="post" data-cat="Mixing">
-          <div class="post-art art-2"><span>Mixing</span></div>
-          <p class="post-meta">28 Nov 2026 · 5 min read</p>
-          <h2>Harmonic mixing with Camelot keys, explained simply</h2>
-          <p class="excerpt">Those little 8A and 11B pills in the catalog are a shortcut to transitions that just work.</p>
-          <div class="full">
-            <p>Every track sits in a musical key. When two keys clash, even a perfect beatmatch sounds wrong. The Camelot wheel turns keys into numbers and letters so compatible tracks are easy to spot.</p>
-            <p>The rule is short: same number and letter always works, one number up or down works, and switching letter at the same number lifts the energy. Click any key pill in the TuneDrop catalog and we filter the grid to matches for you.</p>
-            <p>Try it with the A–B loop in the preview player — loop the outro of one track against the intro of a match and listen for the moment the two keys settle together.</p>
+          <article class="post" id="post-drm-free" data-cat="Music Formats">
+            <div class="post-art art-4"><span>More precise</span></div>
+            <p class="post-meta">20 Nov 2026 · 3 min read</p>
+            <h2>Why DRM-free downloads still matter</h2>
+            <p class="excerpt">A stream can disappear overnight. A file you own cannot. On ownership in the age of subscriptions.</p>
+            <div class="full">
+              <p>Streaming libraries feel permanent until a licence expires and an album quietly vanishes. Downloads do not have that problem: once a DRM-free file is on your drive, no contract renegotiation can take it away.</p>
+              <p>Ownership also changes the maths for artists. One TuneDrop sale pays an artist roughly what thousands of streams do, and 88% of that sale goes to the musician.</p>
+              <p>That is the whole idea behind TuneDrop — buy once, keep forever, and know the artist was paid properly.</p>
+            </div>
+            <p class="part-of">Part of <a href="formats-guide.html">DRM-Free Music Formats: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
+
+          <article class="post" id="post-backup" data-cat="Music Formats">
+            <div class="post-art art-5"><span>Detailed</span></div>
+            <p class="post-meta">15 Nov 2026 · 4 min read</p>
+            <h2>Back up your music library in three copies</h2>
+            <p class="excerpt">One copy is a hope, not a backup. The 3-2-1 rule, adapted for a DJ crate.</p>
+            <div class="full">
+              <p>The classic rule is three copies, on two different kinds of storage, with one copy somewhere else. For a music library that means your computer, an external drive, and a cloud folder or a drive at a friend’s studio.</p>
+              <p>Because TuneDrop purchases stay in your library for re-download, a lost laptop is an inconvenience rather than a disaster — but your playlists, cue points and tags only exist where you saved them.</p>
+              <p>Our download checklist walks through the backup step alongside the rest of the gig-ready routine.</p>
+            </div>
+            <p class="part-of">Part of <a href="formats-guide.html">DRM-Free Music Formats: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="pyramid" data-topic="DJ Mixing" aria-label="Topic: DJ Mixing">
+        <div class="pyramid-head">
+          <h2>Topic 2 · DJ Mixing</h2>
+          <p>Cornerstone first, then precise, then detailed.</p>
+        </div>
+        <div class="cornerstone">
+          <div>
+            <p class="lvl">Cornerstone · General</p>
+            <h3>Harmonic Mixing: The Complete Guide</h3>
+            <p>Why keys matter, the three Camelot moves, and a workflow for building a set that flows.</p>
           </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
+          <a href="mixing-guide.html" class="btn btn-primary">Read the Guide</a>
+        </div>
+        <div class="grid">
+          <article class="post" id="post-camelot" data-cat="DJ Mixing">
+            <div class="post-art art-2"><span>More precise</span></div>
+            <p class="post-meta">28 Nov 2026 · 5 min read</p>
+            <h2>Harmonic mixing with Camelot keys, explained simply</h2>
+            <p class="excerpt">Those little 8A and 11B pills in the catalog are a shortcut to transitions that just work.</p>
+            <div class="full">
+              <p>Every track sits in a musical key. When two keys clash, even a perfect beatmatch sounds wrong. The Camelot wheel turns keys into numbers and letters so compatible tracks are easy to spot.</p>
+              <p>The rule is short: same number and letter always works, one number up or down works, and switching letter at the same number lifts the energy. Click any key pill in the TuneDrop catalog and we filter the grid to matches for you.</p>
+              <p>Try it with the A–B loop in the preview player — loop the outro of one track against the intro of a match and listen for the moment the two keys settle together.</p>
+            </div>
+            <p class="part-of">Part of <a href="mixing-guide.html">Harmonic Mixing: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
 
-        <article class="post" data-cat="Artists">
-          <div class="post-art art-3"><span>Artists</span></div>
-          <p class="post-meta">24 Nov 2026 · 3 min read</p>
-          <h2>Meet Nadia Lin: mapping neon cities in sound</h2>
-          <p class="excerpt">The producer behind Neon Cartography talks field recordings, night trains and building an album like a map.</p>
-          <div class="full">
-            <p>Nadia Lin recorded the city before she wrote a note of Neon Cartography. Station announcements, rain on awnings and the hum of late-night trams became the album’s raw material, stretched and tuned until they turned into pads and percussion.</p>
-            <p>“Each track is a district,” she says. “You should be able to walk from one to the next without the streetlights changing colour.” That is why the four tracks share keys and tempos that chain together in a set.</p>
-            <p>You can hear the whole album in the Album Spotlight on the home page, and message Nadia directly through Studio Chat.</p>
-          </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
+          <article class="post" id="post-nadia" data-cat="DJ Mixing">
+            <div class="post-art art-3"><span>Detailed · Case</span></div>
+            <p class="post-meta">24 Nov 2026 · 3 min read</p>
+            <h2>Meet Nadia Lin: mapping neon cities in sound</h2>
+            <p class="excerpt">The producer behind Neon Cartography talks field recordings, night trains and building an album like a map.</p>
+            <div class="full">
+              <p>Nadia Lin recorded the city before she wrote a note of Neon Cartography. Station announcements, rain on awnings and the hum of late-night trams became the album’s raw material, stretched and tuned until they turned into pads and percussion.</p>
+              <p>“Each track is a district,” she says. “You should be able to walk from one to the next without the streetlights changing colour.” That is why the four tracks share keys and tempos that chain together in a set.</p>
+              <p>You can hear the whole album in the Album Spotlight on the home page, and message Nadia directly through Studio Chat.</p>
+            </div>
+            <p class="part-of">Part of <a href="mixing-guide.html">Harmonic Mixing: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
 
-        <article class="post" data-cat="News">
-          <div class="post-art art-4"><span>News</span></div>
-          <p class="post-meta">20 Nov 2026 · 3 min read</p>
-          <h2>Why DRM-free downloads still matter</h2>
-          <p class="excerpt">A stream can disappear overnight. A file you own cannot. On ownership in the age of subscriptions.</p>
-          <div class="full">
-            <p>Streaming libraries feel permanent until a licence expires and an album quietly vanishes. Downloads do not have that problem: once a DRM-free file is on your drive, no contract renegotiation can take it away.</p>
-            <p>Ownership also changes the maths for artists. One TuneDrop sale pays an artist roughly what thousands of streams do, and 88% of that sale goes to the musician.</p>
-            <p>That is the whole idea behind TuneDrop — buy once, keep forever, and know the artist was paid properly.</p>
-          </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
+          <article class="post" id="post-kaelen" data-cat="DJ Mixing">
+            <div class="post-art art-6"><span>Detailed · Case</span></div>
+            <p class="post-meta">10 Nov 2026 · 3 min read</p>
+            <h2>Kaelen Voss on Subzero Telemetry</h2>
+            <p class="excerpt">Four tracks, 126–130 BPM, and a winter spent turning weather data into rhythm.</p>
+            <div class="full">
+              <p>Subzero Telemetry began as a spreadsheet. Kaelen Voss fed a winter of temperature and pressure readings into a sequencer and let the coldest week of the year write the EP’s first bassline.</p>
+              <p>The result is precise but never sterile: synth lines bend like wind over ice, and every track sits between 126 and 130 BPM so the EP mixes as one continuous descent.</p>
+              <p>Preview the featured EP on the home page, then add the full release to your cart for $5.99.</p>
+            </div>
+            <p class="part-of">Part of <a href="mixing-guide.html">Harmonic Mixing: The Complete Guide</a></p>
+            <button type="button" class="read-btn">Read more →</button>
+          </article>
+        </div>
+      </section>
 
-        <article class="post" data-cat="Guides">
-          <div class="post-art art-5"><span>Guides</span></div>
-          <p class="post-meta">15 Nov 2026 · 4 min read</p>
-          <h2>Back up your music library in three copies</h2>
-          <p class="excerpt">One copy is a hope, not a backup. The 3-2-1 rule, adapted for a DJ crate.</p>
-          <div class="full">
-            <p>The classic rule is three copies, on two different kinds of storage, with one copy somewhere else. For a music library that means your computer, an external drive, and a cloud folder or a drive at a friend’s studio.</p>
-            <p>Because TuneDrop purchases stay in your library for re-download, a lost laptop is an inconvenience rather than a disaster — but your playlists, cue points and tags only exist where you saved them.</p>
-            <p>Our download checklist walks through the backup step alongside the rest of the gig-ready routine.</p>
-          </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
-
-        <article class="post" data-cat="Artists">
-          <div class="post-art art-6"><span>Artists</span></div>
-          <p class="post-meta">10 Nov 2026 · 3 min read</p>
-          <h2>Kaelen Voss on Subzero Telemetry</h2>
-          <p class="excerpt">Four tracks, 126–130 BPM, and a winter spent turning weather data into rhythm.</p>
-          <div class="full">
-            <p>Subzero Telemetry began as a spreadsheet. Kaelen Voss fed a winter of temperature and pressure readings into a sequencer and let the coldest week of the year write the EP’s first bassline.</p>
-            <p>The result is precise but never sterile: synth lines bend like wind over ice, and every track sits between 126 and 130 BPM so the EP mixes as one continuous descent.</p>
-            <p>Preview the featured EP on the home page, then add the full release to your cart for $5.99.</p>
-          </div>
-          <button type="button" class="read-btn">Read more →</button>
-        </article>
-      </div>
-
-      <div class="no-results" id="blog-empty">No article matches that yet. Try another word, or browse the full list with the All filter.</div>
+      <div class="no-results" id="blog-empty">No article matches that yet. Try another word, or browse both topics with the All topics filter.</div>
 
       <section class="cta">
         <div>
@@ -230,20 +274,30 @@
     <script>
       (function () {
         var posts = Array.prototype.slice.call(document.querySelectorAll("article.post"));
+        var pyramids = Array.prototype.slice.call(document.querySelectorAll(".pyramid"));
         var empty = document.getElementById("blog-empty");
         var search = document.getElementById("blog-search");
         var cat = "All";
         function apply() {
           var q = search.value.trim().toLowerCase();
-          var visible = 0;
+          var anyVisible = false;
           posts.forEach(function (post) {
             var hitCat = cat === "All" || post.dataset.cat === cat;
             var hitText = !q || post.textContent.toLowerCase().indexOf(q) !== -1;
             var show = hitCat && hitText;
             post.style.display = show ? "" : "none";
-            if (show) visible++;
+            if (show) anyVisible = true;
           });
-          empty.style.display = visible ? "none" : "block";
+          pyramids.forEach(function (pyr) {
+            var topicHit = cat === "All" || pyr.dataset.topic === cat;
+            var card = pyr.querySelector(".cornerstone");
+            var cardHit = topicHit && (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+            var childHit = Array.prototype.some.call(pyr.querySelectorAll("article.post"), function (p) { return p.style.display !== "none"; });
+            card.style.display = cardHit ? "" : "none";
+            pyr.style.display = (childHit || cardHit) ? "" : "none";
+            if (cardHit) anyVisible = true;
+          });
+          empty.style.display = anyVisible ? "none" : "block";
         }
         document.querySelectorAll("#blog-chips .chip").forEach(function (chip) {
           chip.addEventListener("click", function () {
@@ -261,6 +315,14 @@
             btn.textContent = open ? "Show less ↑" : "Read more →";
           });
         });
+        if (location.hash) {
+          var target = document.querySelector(location.hash);
+          if (target && target.classList.contains("post")) {
+            target.classList.add("open");
+            var b = target.querySelector(".read-btn");
+            if (b) b.textContent = "Show less ↑";
+          }
+        }
       })();
     </script>
   </body>
