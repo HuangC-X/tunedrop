@@ -54,8 +54,9 @@ html[data-theme="dark"] {
   --glow-lime: rgba(200, 255, 61, 0.08);
   --glow-cyan: rgba(92, 225, 230, 0.06);
   --cover-bg-stop: #0b0d14;
-  --wave-base: rgba(168, 174, 196, 0.35);
+  --wave-base: rgba(168, 174, 196, 0.18);
   --wave-lit: #c8ff3d;
+  --wave-lit-2: #a3e618;
   --wave-ab: rgba(200, 255, 61, 0.14);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
@@ -122,8 +123,9 @@ html[data-theme="light"] {
   --shadow: rgba(26, 28, 34, 0.2);
   --glow-lime: rgba(74, 110, 0, 0.06);
   --glow-cyan: rgba(11, 107, 116, 0.05);
-  --wave-base: rgba(107, 112, 128, 0.5);
+  --wave-base: rgba(27, 29, 36, 0.14);
   --wave-lit: #4a6e00;
+  --wave-lit-2: #659400;
   --wave-ab: rgba(74, 110, 0, 0.16);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --sh-1: 0 1px 2px rgba(26, 28, 34, 0.08), 0 2px 8px -2px rgba(26, 28, 34, 0.06);
@@ -170,12 +172,14 @@ body.has-sidebar .sidebar {
 .side-nav { display: flex; flex-direction: column; gap: 2px; }
 .side-nav a {
   display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; border-radius: var(--r-md);
-  font-size: 14px; font-weight: 500; color: var(--text-2);
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  padding: 10px 12px 10px 10px; border-radius: 0;
+  border-left: 2px solid transparent;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-3);
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
-.side-nav a:hover { color: var(--text); background: var(--surface-2); }
-.side-nav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.side-nav a:hover { color: var(--text); background: transparent; }
+.side-nav a.active { color: var(--text); background: transparent; font-weight: 600; border-left-color: var(--accent); }
 .sidebar-foot { margin-top: auto; display: grid; gap: 12px; }
 /* Action row (chat / cart / sign-in): lives in the sidebar so the homepage
    has a single top bar on mobile instead of sidebar + sticky header. */
