@@ -8,7 +8,10 @@
     <link rel="stylesheet" href="theme.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap" />
+    <!-- Display font loads async so a slow font fetch never blocks first paint;
+         headings render in the serif fallback first, then swap in. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap" /></noscript>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
@@ -41,6 +44,10 @@
     <title>DRM-Free Music Downloads — FLAC, WAV & MP3 | TuneDrop</title>
     <style>
             *, *::before, *::after { box-sizing: border-box; }
+      /* Never let any stray wide element create a horizontal scrollbar
+         (mobile title/nav/waveform were clipped by one). `clip` keeps
+         sticky positioning working, unlike `hidden`. */
+      html, body { overflow-x: hidden; overflow-x: clip; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
@@ -362,7 +369,7 @@
       .cta h2 { color: var(--text); font-size: 26px; }
       .cta p { color: var(--text-2); font-size: 15px; margin-top: 8px; }
       footer.site { margin-top: 80px; border-top: 1px solid var(--line); padding: 48px 0 148px; }
-      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+      .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 32px; }
       .footer-brand p { font-size: 14px; color: var(--text-3); margin-top: 14px; max-width: 260px; }
       .footer-col h3 { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
       .footer-col li { margin-bottom: 10px; }
@@ -414,6 +421,9 @@
       .scrim.show { opacity: 1; pointer-events: auto; }
       .drawer {
         position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(440px, 100%);
+        /* dvh so the drawer tracks the dynamic toolbar on mobile browsers;
+           without it the foot (checkout) can sit under the browser chrome. */
+        height: 100vh; height: 100dvh;
         background: var(--surface-solid); border-left: 1px solid var(--line-strong);
         transform: translateX(100%); visibility: hidden;
         transition: transform var(--dur-med) var(--ease), visibility 0s linear var(--dur-med);
@@ -424,7 +434,7 @@
       .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
       .drawer-head h2 { font-size: 20px; }
       .drawer-body { flex: 1; overflow-y: auto; padding: 8px 24px 20px; }
-      .drawer-foot { padding: 18px 24px; border-top: 1px solid var(--line); display: grid; gap: 10px; background: var(--trans-soft); }
+      .drawer-foot { padding: 18px 24px max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: grid; gap: 10px; background: var(--trans-soft); }
       .cart-row { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; }
       .cart-cover { width: 46px; height: 46px; border-radius: var(--r-md); overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
       .cart-main { flex: 1; min-width: 0; }
@@ -471,7 +481,7 @@
       .modal.show { display: flex; }
       .modal-card {
         background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
-        width: 100%; max-width: 460px; max-height: calc(100vh - 40px); overflow-y: auto;
+        width: 100%; max-width: 460px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto;
         padding: 28px; position: relative; box-shadow: var(--sh-3);
       }
       .modal-card.wide { max-width: 720px; }
@@ -547,20 +557,48 @@
       .toast button { color: var(--accent); font-weight: 600; padding: 4px 6px; }
 
       /* ---------- responsive ---------- */
-      @media (max-width: 960px) {
+      /* 961–1280px (13/14" laptop, iPad landscape): sidebar takes 248px,
+         leaving only ~713–1032px of content, so the catalog runs 2 cols,
+         not 3 — 3 cols would squeeze each card under 230px. */
+      @media (max-width: 1280px) {
         .grid { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 960px) {
+        .grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .steps, .pricing { grid-template-columns: repeat(2, 1fr); }
-        .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 44px; }
+        .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
         .hero-copy { padding-top: 0; }
+        .hero-sub { margin-top: 14px; }
+        .hero-actions { margin-top: 20px; }
+        .hero-meta { margin-top: 16px; }
+        /* Compact featured card so the catalog peeks into the first screen. */
+        .feature-card { padding: 18px; }
+        .feature-cover { width: 96px; height: 96px; }
+        .mini-row { padding: 8px 0; }
+        /* Compact cards: keep Camelot/BPM data, just tighten the spacing. */
+        .track-card { padding: 14px; }
+        .card-title { margin-top: 10px; min-height: 0; }
+        .card-meta { margin-top: 6px; }
+        .acoustic-pills { margin-top: 8px; }
+        .card-foot { padding-top: 10px; }
         .album-layout { grid-template-columns: 1fr; gap: 32px; }
         .album-cover { max-width: 320px; }
         .footer-grid { grid-template-columns: 1fr 1fr; }
         .calc-grid { grid-template-columns: 1fr; }
+        /* Player goes two-row: row 1 cover/title/play, row 2 full-width
+           waveform with times at both ends. This also kills the 195px
+           .player-info dead width that squeezed the wave at 681–960px. */
+        .player-top { flex-wrap: wrap; }
+        .player-info { width: auto; flex: 1; }
+        .player-tag { display: none; }
+        .player-mid { flex-basis: 100%; }
+        .wave-wrap { height: 44px; }
       }
       @media (max-width: 680px) {
         .wrap { padding: 0 18px; }
         nav.main { display: none; }
-        .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+        h1 { font-size: 31px; }
+        .grid { grid-template-columns: 1fr; gap: 14px; }
         .steps, .steps-2, .pricing, .dossier-grid { grid-template-columns: 1fr; }
         .cta { flex-direction: column; align-items: flex-start; padding: 28px; }
         .detail-layout { grid-template-columns: 1fr; }
@@ -610,17 +648,7 @@
         <a href="blog.html">Blog</a>
       </nav>
       <div class="sidebar-foot">
-        <button type="button" class="theme-toggle theme-toggle-wide" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
-          <span class="theme-icon-swap"><svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
-          <span class="theme-toggle-label">Dark</span>
-        </button>
-        <p class="sidebar-note">100% DRM-Free Audio · No subscription</p>
-      </div>
-    </aside>
-    <div class="app-main">
-    <header class="site">
-      <div class="wrap header-in">
-        <div class="header-actions">
+        <div class="sidebar-actions">
           <button type="button" class="icon-btn" id="open-chat-btn" aria-label="Open artist & studio chat">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span class="btn-signin-text" style="font-size:13px;font-weight:500;">Chat</span>
@@ -633,9 +661,14 @@
             <span class="btn-signin-text">Sign in</span>
           </button>
         </div>
+        <button type="button" class="theme-toggle theme-toggle-wide" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
+          <span class="theme-icon-swap"><svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <p class="sidebar-note">100% DRM-Free Audio · No subscription</p>
       </div>
-    </header>
-
+    </aside>
+    <div class="app-main">
     <main id="main" class="wrap" tabindex="-1">
       <!-- HERO -->
       <section class="hero rise">
@@ -701,8 +734,10 @@
       <!-- ALBUM SPOTLIGHT -->
       <section class="block" id="album">
         <div class="section-head">
-          <span class="eyebrow">Featured</span>
-          <h2>Album Spotlight</h2>
+          <div>
+            <span class="eyebrow">Featured</span>
+            <h2>Album Spotlight</h2>
+          </div>
         </div>
         <div class="album-layout">
           <div>
@@ -1332,7 +1367,7 @@
         }
 
         // Waveform: two cached bitmaps, each frame just composites them behind a progress clip
-        const waveCache = { w: 0, h: 0, seed: -1, base: null, lit: null };
+        const waveCache = { w: 0, h: 0, seed: -1, bars: 0, base: null, lit: null };
         const waveSize = { w: 300, h: 34 };
         let waveRaf = 0;
 
@@ -1364,7 +1399,10 @@
         }
 
         function buildWaveLayers(w, h, seed) {
-          const bars = 56;
+          // Fixed bar count per width bucket (not continuously adaptive):
+          // rebuilding the offscreen layers on every resize would churn
+          // the canvas whenever the mobile address bar shows/hides.
+          const bars = w < 480 ? 44 : 56;
           const barW = Math.max(2, (w - (bars - 1) * 2) / bars);
           const layer = (color) => {
             const c = document.createElement("canvas");
@@ -1384,6 +1422,7 @@
           waveCache.w = w;
           waveCache.h = h;
           waveCache.seed = seed;
+          waveCache.bars = bars;
           const wc = waveThemeColors();
           waveCache.base = layer(wc.base);
           waveCache.lit = layer(wc.lit);
@@ -1395,7 +1434,12 @@
           const w = waveSize.w;
           const h = waveSize.h;
           const seed = state.playingId ? parseInt(state.playingId.replace(/\D/g, ""), 10) : 1;
-          if (w !== waveCache.w || h !== waveCache.h || seed !== waveCache.seed) buildWaveLayers(w, h, seed);
+          // Bars are part of the cache key: a width change across the
+          // 480px bucket must rebuild the layers even if w/h/seed look
+          // unchanged after rounding, or the canvas would composite a
+          // 44-bar layout over a stale 56-bar bitmap (or vice versa).
+          const bars = w < 480 ? 44 : 56;
+          if (w !== waveCache.w || h !== waveCache.h || seed !== waveCache.seed || bars !== waveCache.bars) buildWaveLayers(w, h, seed);
           if (canvas.width !== w) canvas.width = w;
           if (canvas.height !== h) canvas.height = h;
           const ctx = canvas.getContext("2d");
@@ -2255,7 +2299,7 @@
 
         // Theme change: rebuild the waveform bitmaps in the new theme colours
         document.addEventListener("tunedrop-theme-change", () => {
-          waveCache.w = 0; waveCache.h = 0; waveCache.seed = -1; waveCache.base = null; waveCache.lit = null;
+          waveCache.w = 0; waveCache.h = 0; waveCache.seed = -1; waveCache.bars = 0; waveCache.base = null; waveCache.lit = null;
           scheduleWave();
         });
 

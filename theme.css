@@ -177,6 +177,11 @@ body.has-sidebar .sidebar {
 .side-nav a:hover { color: var(--text); background: var(--surface-2); }
 .side-nav a.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 .sidebar-foot { margin-top: auto; display: grid; gap: 12px; }
+/* Action row (chat / cart / sign-in): lives in the sidebar so the homepage
+   has a single top bar on mobile instead of sidebar + sticky header. */
+.sidebar-actions { display: flex; align-items: center; gap: 8px; }
+.sidebar-actions .icon-btn { flex-shrink: 0; }
+.sidebar-actions .btn { flex: 1; min-width: 0; justify-content: center; }
 .sidebar-note { font-size: 12px; color: var(--text-3); padding: 0 8px; }
 
 @media (min-width: 961px) {
@@ -187,10 +192,16 @@ body.has-sidebar .sidebar {
 
 @media (max-width: 960px) {
   body.has-sidebar .sidebar {
-    position: static; width: auto; height: 56px;
+    /* Sticky, not static: since header.site was removed, this single bar
+       is the only always-reachable home for cart/chat/theme on mobile.
+       If it scrolled away, checkout would be unreachable mid-page. */
+    position: sticky; top: 0; z-index: 45; width: auto; height: 56px;
     flex-direction: row; align-items: center; gap: 16px;
     padding: 0 16px; border-right: none; border-bottom: 1px solid var(--line);
     overflow: hidden;
+    background: var(--bg-elev);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
   body.has-sidebar .side-nav {
     flex-direction: row; gap: 4px; flex: 1; min-width: 0;

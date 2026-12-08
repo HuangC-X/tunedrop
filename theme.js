@@ -60,6 +60,10 @@
 
   // Scroll reveal (shared): sections fade/slide in once when scrolled
   // into view. Transform/opacity only; unobserve after revealing.
+  // Threshold is deliberately tiny (0.02) with no bottom margin: a section
+  // peeking into the viewport by a sliver must reveal, otherwise its
+  // heading sits visible-but-pale at the bottom of the first screen while
+  // the observer waits for 12% of a tall section to show.
   function initReveal() {
     var els = document.querySelectorAll("main section:not(.hero)");
     if (!els.length) return;
@@ -76,8 +80,19 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.02, rootMargin: "0px" });
     els.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
+    // Safety net: if the observer never fires for a section that is
+    // already (even partly) in the viewport at load, never leave it
+    // invisible. Only in-viewport sections are force-revealed, so the
+    // scroll-in animation of sections further down is untouched.
+    setTimeout(function () {
+      els.forEach(function (el) {
+        if (el.classList.contains("in-view")) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("in-view");
+      });
+    }, 1000);
   }
 
   document.addEventListener("click", function (e) {
