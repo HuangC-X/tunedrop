@@ -47,22 +47,61 @@
 
   function toggleTheme() {
     var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    // Transient-only colour transition: add the class for the switch,
+    // remove it right after, so first paint and idle pages never animate.
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (!reduce) {
+      document.documentElement.classList.add("theme-anim");
+      setTimeout(function () { document.documentElement.classList.remove("theme-anim"); }, 320);
+    }
     applyTheme(next, true);
+  }
+
+  // Scroll reveal (shared): sections fade/slide in once when scrolled
+  // into view. Transform/opacity only; unobserve after revealing.
+  function initReveal() {
+    var els = document.querySelectorAll("main section:not(.hero)");
+    if (!els.length) return;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("in-view"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
   }
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-theme-toggle]")) toggleTheme();
   });
 
-  // Cross-tab sync: a theme change in another tab updates this one live.
+  // Cross-tab sync: a theme change in another tab updates this one live,
+  // with the same transient transition as a manual toggle.
   window.addEventListener("storage", function (e) {
     if (e.key === KEY && (e.newValue === "light" || e.newValue === "dark")) {
+      var reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (err) {}
+      if (!reduce) {
+        document.documentElement.classList.add("theme-anim");
+        setTimeout(function () { document.documentElement.classList.remove("theme-anim"); }, 320);
+      }
       applyTheme(e.newValue, false);
     }
   });
 
   // Sync buttons/meta with the theme the bootstrap already applied.
   applyTheme(document.documentElement.getAttribute("data-theme") || currentTheme(), false);
+
+  initReveal();
 
   window.TuneDropTheme = { get: currentTheme, apply: applyTheme, toggle: toggleTheme };
 })();

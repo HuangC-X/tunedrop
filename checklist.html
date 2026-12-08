@@ -3,24 +3,27 @@
   <head>
     <script>
       /* Theme bootstrap: set data-theme before first paint so the page never flashes the wrong theme. */
-      (function () { try { var t = localStorage.getItem("tunedrop-theme"); if (t !== "light" && t !== "dark") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); } })();
+      (function () { try { var t = localStorage.getItem("tunedrop-theme"); if (t !== "light" && t !== "dark") { t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } document.documentElement.setAttribute("data-theme", t); } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); } document.documentElement.classList.add("js"); })();
     </script>
     <link rel="stylesheet" href="theme.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&display=swap" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <meta name="description" content="The TuneDrop download checklist — preview, buy, back up and get gig-ready with your DRM-free FLAC, WAV and MP3 music, step by step." />
     <link rel="canonical" href="https://huangc-x.github.io/tunedrop/checklist.html" />
     <meta name="theme-color" content="#08090e" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23c8ff3d'/%3E%3Cpath d='M9 17.5V10.5l9-2v7' stroke='%23111502' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='7.5' cy='18' r='2.2' fill='%23111502'/%3E%3Ccircle cx='16.5' cy='16' r='2.2' fill='%23111502'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>Download Checklist | TuneDrop</title>
     <style>
             *, *::before, *::after { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0; color: var(--text); min-height: 100vh;
-        background: radial-gradient(900px 460px at 12% -6%, var(--glow-lime), transparent 60%),
-          radial-gradient(760px 420px at 88% 4%, var(--glow-cyan), transparent 60%), var(--bg);
+        background: var(--bg);
         font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased;
       }
@@ -28,36 +31,36 @@
       button, input { font: inherit; color: inherit; }
       button { cursor: pointer; background: none; border: none; padding: 0; }
       a { color: inherit; text-decoration: none; }
-      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-md); }
       .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
       header.site { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
       .header-in { display: flex; align-items: center; gap: 32px; height: 66px; }
       .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
       .brand-name { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
       nav.main { display: flex; gap: 24px; margin-left: 4px; }
-      nav.main a { font-size: 14px; font-weight: 500; color: var(--text-2); padding: 8px 0; transition: color 160ms var(--ease); }
+      nav.main a { font-size: 14px; font-weight: 500; color: var(--text-2); padding: 8px 0; transition: color var(--dur-fast) var(--ease); }
       nav.main a:hover { color: var(--text); }
       nav.main a.active { color: var(--accent); }
-      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: var(--r-lg); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
       .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
       .btn-primary:hover { background: var(--accent-hover); }
       .btn-ghost { background: var(--ghost-bg); border: 1px solid var(--line-strong); color: var(--text); }
       .btn-ghost:hover { border-color: var(--text-2); background: var(--ghost-bg-hover); }
       main { padding: 56px 0 90px; }
-      .eyebrow { display: inline-flex; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border-soft); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+      .eyebrow { display: inline-flex; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border-soft); padding: 5px 12px; border-radius: var(--r-pill); margin-bottom: 18px; }
       h1 { font-size: 40px; line-height: 1.14; font-weight: 600; letter-spacing: -0.025em; max-width: 620px; }
       .sub { margin-top: 16px; font-size: 16px; color: var(--text-2); max-width: 560px; }
-      .progress-panel { margin-top: 40px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 18px; padding: 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+      .progress-panel { margin-top: 40px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: 24px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
       .progress-num { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
       .progress-num span { color: var(--accent); }
       .progress-label { font-size: 13px; color: var(--text-2); margin-top: 2px; }
-      .bar { flex: 1; min-width: 220px; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
-      .bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 300ms var(--ease); }
+      .bar { flex: 1; min-width: 220px; height: 12px; border-radius: var(--r-pill); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+      .bar-fill { height: 100%; width: 100%; background: var(--accent); border-radius: var(--r-pill); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-med) var(--ease); }
       .progress-actions { display: flex; gap: 10px; flex-wrap: wrap; }
       .done-note { display: none; width: 100%; font-size: 14px; color: var(--accent); }
       .done-note.show { display: block; }
       .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; align-items: start; }
-      .group { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+      .group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
       .group-num { font-size: 22px; font-weight: 600; color: var(--accent); }
       .group h2 { font-size: 18px; font-weight: 600; margin-top: 10px; }
       .group > p { font-size: 13px; color: var(--text-2); margin-top: 6px; }
@@ -70,10 +73,10 @@
       .check-hint { display: block; font-size: 12px; color: var(--text-3); margin-top: 2px; font-weight: 400; }
       label.check.done .check-text { color: var(--text-3); text-decoration: line-through; }
       .add-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
-      .add-row input { flex: 1; min-width: 220px; height: 44px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line-strong); padding: 0 14px; font-size: 15px; color: var(--text); outline: none; }
+      .add-row input { flex: 1; min-width: 220px; height: 44px; border-radius: var(--r-lg); background: var(--bg); border: 1px solid var(--line-strong); padding: 0 14px; font-size: 15px; color: var(--text); outline: none; }
       .add-row input:focus { border-color: var(--accent); }
-      .custom-tag { font-size: 11px; color: var(--cyan); border: 1px solid var(--cyan-border); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
-      .tip { margin-top: 24px; border: 1px solid var(--cyan-border); background: var(--cyan-bg-soft); border-radius: 14px; padding: 18px 20px; font-size: 14px; color: var(--text-2); }
+      .custom-tag { font-size: 11px; color: var(--cyan); border: 1px solid var(--cyan-border); border-radius: var(--r-md); padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+      .tip { margin-top: 24px; border: 1px solid var(--cyan-border); background: var(--cyan-bg-soft); border-radius: var(--r-lg); padding: 18px 20px; font-size: 14px; color: var(--text-2); }
       .tip strong { color: var(--cyan); }
       .tip a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
       footer.site { border-top: 1px solid var(--line); padding: 36px 0 48px; }
@@ -83,9 +86,13 @@
       @media (max-width: 960px) { .groups { grid-template-columns: 1fr; } }
       @media (max-width: 680px) { .wrap { padding: 0 18px; } nav.main { display: none; } h1 { font-size: 32px; } }
       @media print { header.site, .progress-actions, .add-row, footer.site { display: none; } body { background: #fff; color: #111; } }
+      @media (max-width: 380px) {
+        .wrap { padding: 0 16px; }
+      }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site">
       <div class="wrap header-in">
         <a href="index.html" class="brand" aria-label="TuneDrop home">
@@ -102,15 +109,14 @@
         </nav>
         <div class="header-actions">
           <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="false">
-            <svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="theme-icon-swap"><svg class="theme-icon theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> <svg class="theme-icon theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
             <span class="theme-toggle-label">Dark</span>
           </button>
         </div>
       </div>
     </header>
 
-    <main class="wrap">
+    <main class="wrap" id="main" tabindex="-1">
       <span class="eyebrow">Step-by-step Checklist</span>
       <h1>From first preview to gig-ready, without missing a step.</h1>
       <p class="sub">Tick each step as you go. Your progress is saved on this device, so you can close the page and pick up where you left off.</p>
@@ -221,7 +227,7 @@
           document.getElementById("done-count").textContent = done;
           document.getElementById("total-count").textContent = boxes.length;
           var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
-          document.getElementById("bar-fill").style.width = pct + "%";
+          document.getElementById("bar-fill").style.transform = "scaleX(" + pct / 100 + ")";
           document.getElementById("bar").setAttribute("aria-valuenow", pct);
           document.getElementById("progress-label").textContent = pct + "% complete";
           document.getElementById("done-note").classList.toggle("show", boxes.length > 0 && done === boxes.length);
