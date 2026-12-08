@@ -216,7 +216,7 @@ body.has-sidebar .sidebar {
   }
   body.has-sidebar .side-nav::-webkit-scrollbar { display: none; }
   body.has-sidebar .side-nav a { white-space: nowrap; padding: 8px 10px; }
-  body.has-sidebar .sidebar-foot { margin-top: 0; display: flex; flex-shrink: 1; min-width: 0; }
+  body.has-sidebar .sidebar-foot { margin-top: 0; margin-left: auto; display: flex; flex-shrink: 1; min-width: 0; }
   body.has-sidebar .sidebar-note { display: none; }
   body.has-sidebar .theme-toggle-wide { width: auto; }
 }
