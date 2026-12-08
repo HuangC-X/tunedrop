@@ -179,9 +179,12 @@ body.has-sidebar .sidebar {
 .sidebar-foot { margin-top: auto; display: grid; gap: 12px; }
 /* Action row (chat / cart / sign-in): lives in the sidebar so the homepage
    has a single top bar on mobile instead of sidebar + sticky header. */
-.sidebar-actions { display: flex; align-items: center; gap: 8px; }
+.sidebar-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .sidebar-actions .icon-btn { flex-shrink: 0; }
 .sidebar-actions .btn { flex: 1; min-width: 0; justify-content: center; }
+/* User icon for the sign-in button: on phones the "Sign in" text is hidden,
+   so without this the button would render as an empty pill. */
+.sidebar-actions .auth-icon { display: none; }
 .sidebar-note { font-size: 12px; color: var(--text-3); padding: 0 8px; }
 
 @media (min-width: 961px) {
@@ -209,7 +212,7 @@ body.has-sidebar .sidebar {
   }
   body.has-sidebar .side-nav::-webkit-scrollbar { display: none; }
   body.has-sidebar .side-nav a { white-space: nowrap; padding: 8px 10px; }
-  body.has-sidebar .sidebar-foot { margin-top: 0; display: flex; flex-shrink: 0; }
+  body.has-sidebar .sidebar-foot { margin-top: 0; display: flex; flex-shrink: 1; min-width: 0; }
   body.has-sidebar .sidebar-note { display: none; }
   body.has-sidebar .theme-toggle-wide { width: auto; }
 }
