@@ -392,12 +392,6 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
 .region-opt[aria-selected="true"] .region-opt-en { color: var(--text-2); }
 .region-opt-check { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent); opacity: 0; }
 .region-opt[aria-selected="true"] .region-opt-check { opacity: 1; }
-/* Footnote: says whether the region came from the visitor or from detection. */
-.region-menu-note {
-  margin-top: 4px; padding: 9px 10px 3px;
-  border-top: 1px solid var(--line);
-  font-size: 11px; line-height: 1.45; color: var(--text-3);
-}
 
 /* Regional edit strip inside the catalog section. */
 .region-strip {
