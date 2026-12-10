@@ -59,8 +59,11 @@ html[data-theme="dark"] {
   --wave-lit-2: #a3e618;
   --wave-ab: rgba(200, 255, 61, 0.14);
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Fallbacks are ordered so Latin/Cyrillic text keeps Inter, and Chinese
+     copy falls through to a CJK face instead of a tofu box. The serif chain
+     mirrors it: Bodoni for Latin display type, a Song/Ming face for 中文. */
+  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans", sans-serif;
   --r-sm: 4px;
   --r-md: 8px;
   --r-lg: 12px;
@@ -299,7 +302,7 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
 @media (pointer: coarse) {
   .theme-toggle, .icon-btn, .fav-btn, .cover-play, .remove-btn,
   .chip, .chat-tab, .ab-pill, .apill, .modal-close, .btn-small,
-  .btn, .account-chip, .see-all, .artist-link { min-height: 44px; min-width: 44px; }
+  .btn, .account-chip, .see-all, .artist-link, .region-opt { min-height: 44px; min-width: 44px; }
 }
 
 /* ---------- responsive tiers: wide screens ---------- */
@@ -310,4 +313,110 @@ html.js .reveal.in-view { opacity: 1; transform: none; }
   body.has-sidebar .sidebar .brand-name { display: none; }
   /* Never let the theme toggle be squeezed off-screen on tiny phones. */
   body.has-sidebar .theme-toggle { flex-shrink: 0; }
+}
+
+/* ---------- region switcher (index.html) ----------
+   Above 960px the sidebar is a fixed left column, so the region control
+   sits in the free top-right corner of the page. It is absolute, not fixed:
+   anchored to the document it never floats over the catalog's section tools,
+   and the compact sidebar button covers the scrolled-away case. At 960px and
+   below the sidebar is the top bar, where only the compact icon fits. */
+.region-dock { display: none; }
+@media (min-width: 961px) {
+  body.has-sidebar .region-dock {
+    display: block; position: absolute; top: 14px; right: 24px; z-index: 44;
+  }
+}
+
+.region-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 12px 0 10px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+  background: var(--bg-elev);
+  color: var(--text); font-size: 13px; font-weight: 500; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  box-shadow: var(--sh-1);
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.region-btn:hover { border-color: var(--text-2); background: var(--surface-2); }
+.region-btn:active { transform: scale(0.98); }
+.region-glyph { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.72; }
+.region-btn .region-name { max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
+.region-chev { width: 12px; height: 12px; flex-shrink: 0; opacity: 0.45; transition: transform var(--dur-fast) var(--ease); }
+.region-btn[aria-expanded="true"] .region-chev { transform: rotate(180deg); }
+/* Compact variant: icon only, for the mobile top bar where the pill's label
+   has no room. Desktop swaps it for the wide row, since a 38px globe would
+   squeeze the chat / cart / sign-in row out of the 248px rail. */
+.region-btn-compact { display: inline-flex; width: 38px; min-width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: var(--r-lg); }
+.region-btn-compact .region-name, .region-btn-compact .region-chev { display: none; }
+/* Wide variant: the always-visible sidebar row on desktop, where the icon-only
+   button would crowd the chat / cart / sign-in row out of the 248px rail. */
+.region-btn-wide { display: none; }
+.region-btn-wide .region-name { flex: 1; max-width: none; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.region-btn-wide .region-chev { margin-left: auto; }
+@media (min-width: 961px) {
+  body.has-sidebar .region-btn-wide { display: inline-flex; width: 100%; justify-content: flex-start; height: 38px; }
+  body.has-sidebar .sidebar-actions .region-btn-compact { display: none; }
+}
+
+/* Menu: fixed so it can anchor to whichever trigger opened it. */
+.region-menu {
+  position: fixed; z-index: 75; top: 0; left: 0;
+  min-width: 236px; max-width: min(320px, calc(100vw - 24px));
+  max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px; border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong); background: var(--bg-elev);
+  box-shadow: var(--sh-3);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.985);
+  transform-origin: top right;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast);
+}
+.region-menu.show {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.region-opt {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 10px; border-radius: var(--r-md);
+  color: var(--text-2); font-size: 14px; text-align: left;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.region-opt:hover { background: var(--ghost-bg-hover); color: var(--text); }
+/* The menu opens with the current region focused, so the ring is a permanent
+   part of the design: an inset accent stroke instead of the UA outline. */
+.region-opt:focus { outline: none; }
+.region-opt:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.region-opt[aria-selected="true"] { color: var(--text); font-weight: 600; }
+.region-opt-native { flex: 1; min-width: 0; }
+.region-opt-en { font-size: 12px; color: var(--text-3); }
+.region-opt[aria-selected="true"] .region-opt-en { color: var(--text-2); }
+.region-opt-check { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent); opacity: 0; }
+.region-opt[aria-selected="true"] .region-opt-check { opacity: 1; }
+
+/* Regional edit strip inside the catalog section. */
+.region-strip {
+  display: flex; align-items: baseline; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 18px; padding: 12px 14px;
+  border: 1px solid var(--line); border-left: 2px solid var(--accent);
+  border-radius: var(--r-md); background: var(--surface);
+}
+.region-strip-tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+}
+.region-strip-note { font-size: 14px; color: var(--text-2); }
+/* Badge on the first-ranked card only, so "what this region plays" reads
+   at a glance without turning the grid into a wall of labels. Top-right
+   corner: the favourite button owns top-left and play owns bottom-right. */
+.track-card.region-top { position: relative; }
+.region-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: var(--r-pill);
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+@media (max-width: 680px) {
+  .region-strip { padding: 10px 12px; }
+  .region-strip-note { font-size: 13px; }
 }

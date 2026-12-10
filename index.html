@@ -53,7 +53,7 @@
         margin: 0;
         background: var(--bg);
         color: var(--text);
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: var(--font-sans);
         font-size: 16px;
         line-height: 1.5;
         -webkit-font-smoothing: antialiased;
@@ -708,7 +708,15 @@
         <a href="blog.html">07 Blog</a>
       </nav>
       <div class="sidebar-foot">
+        <button type="button" class="region-btn region-btn-wide" data-region-open aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu" aria-label="Choose region">
+          <svg class="region-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span class="region-name" data-region-name>United States</span>
+          <svg class="region-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
         <div class="sidebar-actions">
+          <button type="button" class="region-btn region-btn-compact" data-region-open aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu" aria-label="Choose region">
+            <svg class="region-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          </button>
           <button type="button" class="icon-btn" id="open-chat-btn" aria-label="Open artist & studio chat">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span class="btn-signin-text" style="font-size:13px;font-weight:500;">Chat</span>
@@ -730,6 +738,13 @@
       </div>
     </aside>
     <div class="app-main">
+    <div class="region-dock">
+      <button type="button" class="region-btn" data-region-open aria-haspopup="listbox" aria-expanded="false" aria-controls="region-menu" aria-label="Choose region">
+        <svg class="region-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span class="region-name" id="region-dock-name">United States</span>
+        <svg class="region-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
     <main id="main" class="wrap" tabindex="-1">
       <!-- HERO -->
       <section class="hero rise">
@@ -780,6 +795,11 @@
             <button type="button" class="btn btn-soft btn-small" id="add-crate-btn" style="display:none;">Add Crate to Cart</button>
             <button type="button" class="see-all" id="reset-filters-btn">Reset filters</button>
           </div>
+        </div>
+
+        <div class="region-strip">
+          <span class="region-strip-tag" id="region-strip-tag">Trending</span>
+          <span class="region-strip-note" id="region-strip-note">Loading this region's picks…</span>
         </div>
 
         <div class="search-bar">
@@ -1123,6 +1143,9 @@
         </form>
       </div>
     </div>
+
+    <!-- REGION MENU (anchored to whichever region trigger opened it) -->
+    <div class="region-menu" id="region-menu" role="listbox" aria-label="Region"></div>
 
     <!-- TOAST -->
     <div class="toast" id="toast" role="status" aria-live="polite">
@@ -1725,9 +1748,264 @@
           `;
         }
 
+        // ---------- Region: what each market actually plays ----------
+        // Order inside genres/artists is a ranking, not a set: the first
+        // entry outranks the second, which is why regionScore() subtracts.
+        const REGIONS = {
+          CN: {
+            en: "China", native: "中国", lang: "zh-CN", pick: "推荐",
+            tag: "中国热门", note: "深夜氛围与旋律合成器最受欢迎，BPM 多在 90–112。",
+            genres: ["Ambient", "Synthwave"], artists: ["Sora Takahashi", "Nadia Lin"], bpm: [88, 112],
+          },
+          US: {
+            en: "United States", native: "United States", lang: "en-US", pick: "TOP PICK",
+            tag: "Trending in the US", note: "Hard techno and breakbeat move fastest; 130–150 BPM drives most carts.",
+            genres: ["Techno", "Breakbeat"], artists: ["Kaelen Voss", "Nadia Lin"], bpm: [126, 150],
+          },
+          BY: {
+            en: "Belarus", native: "Беларусь", lang: "be-BY", pick: "ТОП",
+            tag: "Тренды Беларуси", note: "Хаус і тэхно — аснова беларускіх плэйлістаў, 120–132 BPM.",
+            genres: ["House", "Techno"], artists: ["Marek Novak", "Elena Vance"], bpm: [118, 135],
+          },
+          RU: {
+            en: "Russia", native: "Россия", lang: "ru-RU", pick: "ТОП",
+            tag: "Тренды России", note: "Хаус и техно держат чарты; чаще всего берут 120–132 BPM.",
+            genres: ["House", "Techno"], artists: ["Marek Novak", "Kaelen Voss"], bpm: [118, 134],
+          },
+          GB: {
+            en: "United Kingdom", native: "United Kingdom", lang: "en-GB", pick: "TOP PICK",
+            tag: "Trending in the UK", note: "Breakbeat leads; 132–142 BPM and club-ready keys sell first.",
+            genres: ["Breakbeat", "Techno"], artists: ["Nadia Lin", "Kaelen Voss"], bpm: [128, 144],
+          },
+          FR: {
+            en: "France", native: "France", lang: "fr-FR", pick: "TOP",
+            tag: "Tendances en France", note: "La house et l'ambient voyagent le mieux, autour de 118–126 BPM.",
+            genres: ["House", "Ambient"], artists: ["Elena Vance", "Nadia Lin"], bpm: [114, 128],
+          },
+          IT: {
+            en: "Italy", native: "Italia", lang: "it-IT", pick: "TOP",
+            tag: "Di tendenza in Italia", note: "Synthwave e house guidano gli ascolti, 105–125 BPM.",
+            genres: ["Synthwave", "House"], artists: ["Elena Vance", "Marek Novak"], bpm: [104, 126],
+          },
+          DE: {
+            en: "Germany", native: "Deutschland", lang: "de-DE", pick: "TOP",
+            tag: "Trends in Deutschland", note: "Techno ist der Kern; 130–145 BPM dominieren die Warenkörbe.",
+            genres: ["Techno", "House"], artists: ["Kaelen Voss", "Marek Novak"], bpm: [128, 146],
+          },
+          AU: {
+            en: "Australia", native: "Australia", lang: "en-AU", pick: "TOP PICK",
+            tag: "Trending in Australia", note: "Synthwave and breakbeat; 110–135 BPM with warm keys.",
+            genres: ["Synthwave", "Breakbeat"], artists: ["Sora Takahashi", "Nadia Lin"], bpm: [108, 136],
+          },
+        };
+
+        function detectRegion() {
+          const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(l => String(l).toLowerCase());
+          for (const l of langs) {
+            if (l.startsWith("zh")) return "CN";
+            if (l.startsWith("be")) return "BY";
+            if (l.startsWith("ru")) return "RU";
+            if (l.startsWith("fr")) return "FR";
+            if (l.startsWith("it")) return "IT";
+            if (l.startsWith("de")) return "DE";
+            if (l === "en-gb") return "GB";
+            if (l.startsWith("en-au") || l.startsWith("en-nz")) return "AU";
+            if (l.startsWith("en")) return "US";
+          }
+          return "US";
+        }
+
+        function loadRegion() {
+          let stored = null;
+          try { stored = localStorage.getItem("tunedrop-region"); } catch (e) { /* storage blocked */ }
+          return stored && REGIONS[stored] ? stored : detectRegion();
+        }
+
+        // Genre/artist rank first, then BPM fit, so a matching genre always
+        // beats a matching tempo. Array#sort is stable in every target browser,
+        // so equal scores keep the catalog's curated order.
+        function regionScore(t) {
+          const cfg = REGIONS[state.region] || REGIONS.US;
+          let score = 0;
+          const gi = cfg.genres.indexOf(t.genre);
+          if (gi > -1) score += 10 - gi * 3;
+          const ai = cfg.artists.indexOf(t.artist);
+          if (ai > -1) score += 8 - ai * 3;
+          if (t.bpm >= cfg.bpm[0] && t.bpm <= cfg.bpm[1]) score += 3;
+          return score;
+        }
+
+        function sortByRegion(list) {
+          return list
+            .map((t, i) => ({ t, i, score: regionScore(t) }))
+            .sort((a, b) => b.score - a.score || a.i - b.i)
+            .map(x => x.t);
+        }
+
+        function paintRegion() {
+          const cfg = REGIONS[state.region] || REGIONS.US;
+          document.documentElement.setAttribute("data-region", state.region);
+          document.querySelectorAll("#region-dock-name, [data-region-name]").forEach(el => {
+            el.textContent = cfg.native;
+          });
+          const tag = document.getElementById("region-strip-tag");
+          if (tag) tag.textContent = cfg.tag;
+          const note = document.getElementById("region-strip-note");
+          if (note) {
+            note.textContent = cfg.note;
+            note.setAttribute("lang", cfg.lang);
+          }
+          document.querySelectorAll("[data-region-open]").forEach(btn => {
+            btn.setAttribute("aria-label", `Choose region — currently ${cfg.en}`);
+          });
+        }
+
+        function applyRegion(code, opts) {
+          if (!REGIONS[code]) return;
+          const options = opts || {};
+          state.region = code;
+          if (options.persist !== false) {
+            try { localStorage.setItem("tunedrop-region", code); } catch (e) { /* storage blocked */ }
+          }
+          paintRegion();
+          renderCatalog();
+          if (options.announce !== false) showToast(`Region set to ${REGIONS[code].en} — catalog re-ranked`);
+        }
+
+        // ---------- Region menu ----------
+        let regionMenuTrigger = null;
+
+        function regionMenuItems() {
+          return Array.from(document.querySelectorAll("#region-menu .region-opt"));
+        }
+
+        function buildRegionMenu() {
+          const menu = document.getElementById("region-menu");
+          menu.innerHTML = Object.entries(REGIONS).map(([code, cfg]) => {
+            const selected = code === state.region;
+            const sub = cfg.native !== cfg.en ? `<span class="region-opt-en">${cfg.en}</span>` : "";
+            return `
+              <button type="button" class="region-opt" role="option" data-region="${code}" aria-selected="${selected}" tabindex="-1">
+                <span class="region-opt-native" lang="${cfg.lang}">${cfg.native}</span>
+                ${sub}
+                <svg class="region-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
+              </button>`;
+          }).join("");
+        }
+
+        // Fixed-position menu: anchor to the trigger that opened it, then flip
+        // left/up when the preferred corner would leave the viewport.
+        function positionRegionMenu(trigger) {
+          const menu = document.getElementById("region-menu");
+          const r = trigger.getBoundingClientRect();
+          const mw = menu.offsetWidth;
+          const mh = menu.offsetHeight;
+          const gap = 8;
+          const edge = 8;
+          // A hidden trigger (the dock on mobile, the compact button on
+          // desktop) measures 0×0; fall back to the viewport's top-right
+          // corner instead of pinning the menu to the origin.
+          if (!r.width || !r.height) {
+            menu.style.left = `${Math.max(edge, innerWidth - edge - mw)}px`;
+            menu.style.top = `${edge}px`;
+            return;
+          }
+          let left = r.right - mw;
+          if (left < edge) left = edge;
+          if (left + mw > innerWidth - edge) left = Math.max(edge, innerWidth - edge - mw);
+          let top = r.bottom + gap;
+          if (top + mh > innerHeight - edge) top = Math.max(edge, r.top - mh - gap);
+          menu.style.left = `${Math.round(left)}px`;
+          menu.style.top = `${Math.round(top)}px`;
+        }
+
+        function openRegionMenu(trigger) {
+          regionMenuTrigger = trigger;
+          buildRegionMenu();
+          const menu = document.getElementById("region-menu");
+          menu.classList.add("show");
+          document.querySelectorAll("[data-region-open]").forEach(btn => btn.setAttribute("aria-expanded", "true"));
+          positionRegionMenu(trigger);
+          const current = menu.querySelector('[aria-selected="true"]') || menu.querySelector(".region-opt");
+          current.focus({ preventScroll: true });
+        }
+
+        function closeRegionMenu(restoreFocus, keepFocus) {
+          const menu = document.getElementById("region-menu");
+          const hadFocus = menu.contains(document.activeElement);
+          menu.classList.remove("show");
+          const trigger = regionMenuTrigger;
+          regionMenuTrigger = null;
+          document.querySelectorAll("[data-region-open]").forEach(btn => btn.setAttribute("aria-expanded", "false"));
+          // Leaving focus on a now-hidden option strands the tab order (and some
+          // screen readers) inside the closed menu, so hand it back to the trigger.
+          if (!keepFocus && (restoreFocus || hadFocus) && trigger) trigger.focus({ preventScroll: true });
+        }
+
+        function toggleRegionMenu(trigger) {
+          if (document.getElementById("region-menu").classList.contains("show")) {
+            closeRegionMenu(true);
+            return;
+          }
+          openRegionMenu(trigger);
+        }
+
+        function moveRegionFocus(delta) {
+          const items = regionMenuItems();
+          if (!items.length) return;
+          const at = items.indexOf(document.activeElement);
+          const next = (at + delta + items.length) % items.length;
+          items[next].focus();
+        }
+
+        document.addEventListener("click", (e) => {
+          const trigger = e.target.closest("[data-region-open]");
+          if (trigger) {
+            e.preventDefault();
+            toggleRegionMenu(trigger);
+            return;
+          }
+          const opt = e.target.closest("#region-menu .region-opt");
+          if (opt) {
+            applyRegion(opt.dataset.region);
+            closeRegionMenu(true);
+            return;
+          }
+          if (document.getElementById("region-menu").classList.contains("show")) closeRegionMenu(false);
+        });
+
+        document.getElementById("region-menu").addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") { e.preventDefault(); moveRegionFocus(1); }
+          else if (e.key === "ArrowUp") { e.preventDefault(); moveRegionFocus(-1); }
+          else if (e.key === "Home") { e.preventDefault(); regionMenuItems()[0]?.focus(); }
+          else if (e.key === "End") { e.preventDefault(); regionMenuItems().pop()?.focus(); }
+          else if (e.key === "Escape") { e.preventDefault(); closeRegionMenu(true); }
+          else if (e.key === "Tab") { closeRegionMenu(false, true); }
+          else if (e.key === "Enter" || e.key === " ") {
+            // Handled here rather than by the button's implicit click so the
+            // menu closes even when the key event carries no native activation.
+            const item = document.activeElement && document.activeElement.closest && document.activeElement.closest("#region-menu .region-opt");
+            if (item) {
+              e.preventDefault();
+              applyRegion(item.dataset.region);
+              closeRegionMenu(true);
+            }
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (document.getElementById("region-menu").classList.contains("show") && regionMenuTrigger) positionRegionMenu(regionMenuTrigger);
+        });
+        window.addEventListener("scroll", () => {
+          if (document.getElementById("region-menu").classList.contains("show")) closeRegionMenu(false);
+        }, { passive: true });
+
         function renderCatalog() {
           renderMixBanner();
-          const list = getFilteredTracks();
+          const list = sortByRegion(getFilteredTracks());
+          // The regional number-one badge only makes sense on the unfiltered
+          // view; under a search or mix filter the ranking isn't the story.
+          const rankable = state.genre === "All" && !state.search.trim() && !state.mixAnchorId;
           const grid = document.getElementById("catalog-grid");
           if (list.length === 0) {
             grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">
@@ -1736,13 +2014,15 @@
             </div>`;
             return;
           }
-          grid.innerHTML = list.map(t => {
+          grid.innerHTML = list.map((t, idx) => {
             const inCart = state.cart.some(c => c.id === t.id);
             const owned = state.owned.has(t.id);
             const fav = state.favorites.has(t.id);
             const isMixAnchor = state.mixAnchorId === t.id;
+            const isRegionTop = rankable && idx === 0;
             return `
-              <article class="track-card">
+              <article class="track-card${isRegionTop ? " region-top" : ""}">
+                ${isRegionTop ? `<span class="region-badge">${(REGIONS[state.region] || REGIONS.US).pick}</span>` : ""}
                 <div class="card-top">
                   <div class="cover" data-detail-id="${t.id}">
                     ${trackCover(t)}
@@ -2422,6 +2702,10 @@
           });
         })();
 
+        // Region must be settled before the first render so the grid is
+        // already ranked when it paints; no toast on the initial apply.
+        state.region = loadRegion();
+        paintRegion();
         renderAll();
       })();
     </script>
