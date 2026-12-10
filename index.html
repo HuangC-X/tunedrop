@@ -1799,7 +1799,47 @@
           },
         };
 
-        function detectRegion() {
+        // ---------- Automatic country detection ----------
+        // Three signals, cheapest first. A region the visitor picked by hand
+        // is sticky; otherwise the IANA time zone paints a market instantly,
+        // browser languages break ties, and an IP lookup corrects both once
+        // the network answers. Nothing here blocks the first render.
+        const REGION_STORAGE = "tunedrop-region";
+        const REGION_MANUAL_STORAGE = "tunedrop-region-manual";
+
+        let regionManual = false;
+
+        const COUNTRY_REGIONS = {
+          CN: "CN", US: "US", BY: "BY", RU: "RU", GB: "GB", FR: "FR", IT: "IT", DE: "DE", AU: "AU",
+        };
+
+        // Zones that map onto exactly one of the nine markets. Deliberately
+        // absent: zones shared by several markets (Monaco, Luxembourg, Hong
+        // Kong, Taipei) and everything outside the catalog's nine, so a guess
+        // never claims a region the visitor did not ask for.
+        const TIMEZONE_REGIONS = [
+          ["Asia/Shanghai", "CN"], ["Asia/Urumqi", "CN"],
+          ["Europe/Minsk", "BY"],
+          ["Europe/Moscow", "RU"], ["Europe/Kaliningrad", "RU"], ["Europe/Samara", "RU"],
+          ["Asia/Yekaterinburg", "RU"], ["Asia/Omsk", "RU"], ["Asia/Novosibirsk", "RU"],
+          ["Asia/Krasnoyarsk", "RU"], ["Asia/Irkutsk", "RU"], ["Asia/Yakutsk", "RU"],
+          ["Asia/Vladivostok", "RU"], ["Asia/Magadan", "RU"], ["Asia/Kamchatka", "RU"],
+          ["Europe/London", "GB"],
+          ["Europe/Paris", "FR"],
+          ["Europe/Rome", "IT"],
+          ["Europe/Berlin", "DE"], ["Europe/Vienna", "DE"], ["Europe/Zurich", "DE"],
+          ["Australia/", "AU"],
+        ];
+
+        function detectFromTimezone() {
+          let tz = "";
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no Intl */ }
+          if (!tz) return null;
+          const hit = TIMEZONE_REGIONS.find(([prefix]) => tz === prefix || tz.startsWith(prefix));
+          return hit ? hit[1] : null;
+        }
+
+        function detectFromLanguages() {
           const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(l => String(l).toLowerCase());
           for (const l of langs) {
             if (l.startsWith("zh")) return "CN";
@@ -1815,10 +1855,52 @@
           return "US";
         }
 
+        async function fetchCountryByIp() {
+          const ask = async (url, pick) => {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 2500);
+            try {
+              const res = await fetch(url, { signal: ctrl.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+              if (!res.ok) return null;
+              return pick(await res.json());
+            } catch (e) {
+              return null;
+            } finally {
+              clearTimeout(timer);
+            }
+          };
+          // Two independent providers, both keyless and CORS-open: if one is
+          // blocked on the visitor's network the other still answers.
+          return (await ask("https://api.country.is/", j => j && j.country))
+            || (await ask("https://get.geojs.io/v1/ip/country.json", j => j && j.country));
+        }
+
         function loadRegion() {
           let stored = null;
-          try { stored = localStorage.getItem("tunedrop-region"); } catch (e) { /* storage blocked */ }
-          return stored && REGIONS[stored] ? stored : detectRegion();
+          try {
+            stored = localStorage.getItem(REGION_STORAGE);
+            regionManual = localStorage.getItem(REGION_MANUAL_STORAGE) === "1";
+          } catch (e) { /* storage blocked */ }
+          if (stored && REGIONS[stored] && regionManual) return stored;
+          return detectFromTimezone() || detectFromLanguages() || (stored && REGIONS[stored] ? stored : "US");
+        }
+
+        function rememberRegion(code, manual) {
+          try {
+            localStorage.setItem(REGION_STORAGE, code);
+            if (manual) localStorage.setItem(REGION_MANUAL_STORAGE, "1");
+          } catch (e) { /* storage blocked */ }
+        }
+
+        // Runs after the first paint, never before it: a slow or blocked IP
+        // lookup must not delay the catalog.
+        async function refineRegionByCountry() {
+          if (regionManual) return;
+          const country = await fetchCountryByIp();
+          if (!country || regionManual) return;
+          const mapped = COUNTRY_REGIONS[String(country).toUpperCase()];
+          if (!mapped || mapped === state.region) return;
+          applyRegion(mapped, { auto: true });
         }
 
         // Genre/artist rank first, then BPM fit, so a matching genre always
@@ -1864,12 +1946,15 @@
           if (!REGIONS[code]) return;
           const options = opts || {};
           state.region = code;
-          if (options.persist !== false) {
-            try { localStorage.setItem("tunedrop-region", code); } catch (e) { /* storage blocked */ }
-          }
+          if (options.manual) regionManual = true;
+          if (options.persist !== false) rememberRegion(code, regionManual);
           paintRegion();
           renderCatalog();
-          if (options.announce !== false) showToast(`Region set to ${REGIONS[code].en} — catalog re-ranked`);
+          if (options.announce !== false) {
+            showToast(options.auto
+              ? `Region detected: ${REGIONS[code].en} — catalog re-ranked`
+              : `Region set to ${REGIONS[code].en} — catalog re-ranked`);
+          }
         }
 
         // ---------- Region menu ----------
@@ -1881,6 +1966,9 @@
 
         function buildRegionMenu() {
           const menu = document.getElementById("region-menu");
+          const note = regionManual
+            ? "Pinned by your choice — auto-detection is off"
+            : "Auto-detected from your connection — pick one to pin it";
           menu.innerHTML = Object.entries(REGIONS).map(([code, cfg]) => {
             const selected = code === state.region;
             const sub = cfg.native !== cfg.en ? `<span class="region-opt-en">${cfg.en}</span>` : "";
@@ -1890,7 +1978,7 @@
                 ${sub}
                 <svg class="region-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
               </button>`;
-          }).join("");
+          }).join("") + `<div class="region-menu-note" role="presentation">${note}</div>`;
         }
 
         // Fixed-position menu: anchor to the trigger that opened it, then flip
@@ -1967,7 +2055,7 @@
           }
           const opt = e.target.closest("#region-menu .region-opt");
           if (opt) {
-            applyRegion(opt.dataset.region);
+            applyRegion(opt.dataset.region, { manual: true });
             closeRegionMenu(true);
             return;
           }
@@ -1987,7 +2075,7 @@
             const item = document.activeElement && document.activeElement.closest && document.activeElement.closest("#region-menu .region-opt");
             if (item) {
               e.preventDefault();
-              applyRegion(item.dataset.region);
+              applyRegion(item.dataset.region, { manual: true });
               closeRegionMenu(true);
             }
           }
@@ -2703,10 +2791,12 @@
         })();
 
         // Region must be settled before the first render so the grid is
-        // already ranked when it paints; no toast on the initial apply.
+        // already ranked when it paints; the country lookup then refines it
+        // in the background and may re-rank once more.
         state.region = loadRegion();
         paintRegion();
         renderAll();
+        if (!regionManual) refineRegionByCountry();
       })();
     </script>
   <script src="theme.js" defer></script>
