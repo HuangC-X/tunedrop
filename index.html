@@ -767,9 +767,9 @@
           <div class="feature-head">
             <div class="feature-cover" id="hero-cover"></div>
             <div>
-              <div class="feature-kicker">Featured EP</div>
-              <div class="feature-title">Subzero Telemetry</div>
-              <div class="feature-artist">by <button type="button" class="artist-link" data-artist="Kaelen Voss">Kaelen Voss</button></div>
+              <div class="feature-kicker" id="hero-kicker">Featured EP</div>
+              <div class="feature-title" id="hero-ep-title">Subzero Telemetry</div>
+              <div class="feature-artist">by <button type="button" class="artist-link" id="hero-ep-artist" data-artist="Kaelen Voss">Kaelen Voss</button></div>
               <div class="feature-meta" id="hero-ep-meta">4 tracks · 24-bit FLAC · 126–130 BPM</div>
               <div class="price-row">
                 <span class="price-now tnum" id="hero-ep-price">$5.99</span>
@@ -800,6 +800,7 @@
         <div class="region-strip">
           <span class="region-strip-tag" id="region-strip-tag">Trending</span>
           <span class="region-strip-note" id="region-strip-note">Loading this region's picks…</span>
+          <span class="region-strip-hide" id="region-strip-hide" hidden></span>
         </div>
 
         <div class="search-bar">
@@ -1680,8 +1681,24 @@
         // ---------- Renderers ----------
         // Featured EP: track count, BPM range, price and button label all derive from TRACKS
         function renderHero() {
-          const epTracks = TRACKS.filter(t => t.album === "Subzero Telemetry EP");
+          // The hero follows the region too: it features the release that
+          // leads this zone, so the page never pitches a genre the catalog
+          // below has just hidden. Loose tracks live under the album name
+          // "Single", and those are pitched one at a time.
+          const lead = sortByRegion(TRACKS.filter(t => !isHiddenHere(t)))[0] || TRACKS[0];
+          const single = lead.album === "Single";
+          let epTracks = single ? [lead] : TRACKS.filter(t => t.album === lead.album && !isHiddenHere(t));
+          // A zone can hide every track on the leading album; the hero then
+          // falls back to the single lead track rather than an empty EP.
+          if (!epTracks.length) epTracks = [lead];
+          state.heroIds = epTracks.map(t => t.id);
+          state.heroLeadId = epTracks[0].id;
+          document.getElementById("hero-kicker").textContent = single ? "Featured Single" : "Featured EP";
           document.getElementById("hero-cover").innerHTML = trackCover(epTracks[0]);
+          document.getElementById("hero-ep-title").textContent = single ? lead.title : lead.album.replace(/\s*EP$/, "");
+          const artistBtn = document.getElementById("hero-ep-artist");
+          artistBtn.textContent = lead.artist;
+          artistBtn.setAttribute("data-artist", lead.artist);
           document.getElementById("hero-tracks").innerHTML = epTracks.map((t, i) => `
             <div class="mini-row">
               <button type="button" class="play-btn" data-play-id="${t.id}" aria-label="Preview ${t.title}">
@@ -1697,14 +1714,33 @@
 
           const total = epTracks.reduce((sum, t) => sum + t.price, 0);
           const bpms = epTracks.map(t => t.bpm);
+          // One track has no range, so it reads "92 BPM", not "92–92 BPM".
+          const bpmText = epTracks.length === 1
+            ? `${bpms[0]} BPM`
+            : `${Math.min(...bpms)}–${Math.max(...bpms)} BPM`;
           document.getElementById("hero-ep-meta").textContent =
-            `${epTracks.length} tracks · 24-bit FLAC · ${Math.min(...bpms)}–${Math.max(...bpms)} BPM`;
+            `${epTracks.length} ${epTracks.length === 1 ? "track" : "tracks"} · 24-bit FLAC · ${bpmText}`;
           document.getElementById("hero-ep-price").textContent = `$${total.toFixed(2)}`;
-          document.getElementById("hero-add-ep").textContent = `Add Full EP to Cart · $${total.toFixed(2)}`;
+          document.getElementById("hero-add-ep").textContent =
+            `${single ? "Add Single" : "Add Full EP"} to Cart · $${total.toFixed(2)}`;
+        }
+
+        // Genres the current zone does not carry. Applied before every other
+        // filter, so a hidden genre disappears from the grid, from the genre
+        // chips, and from the Crate view at the same time.
+        function hiddenGenres() {
+          const cfg = REGIONS[state.region] || REGIONS.US;
+          return cfg.hidden || [];
+        }
+
+        function isHiddenHere(t) {
+          return hiddenGenres().indexOf(t.genre) > -1;
         }
 
         function renderChips() {
-          const genres = ["All", `Crate ♥ (${state.favorites.size})`, "Techno", "Breakbeat", "Ambient", "House", "Synthwave"];
+          const base = ["All", `Crate ♥ (${state.favorites.size})`, "Techno", "Breakbeat", "Ambient", "House", "Synthwave"];
+          const hidden = hiddenGenres();
+          const genres = base.filter(g => g === "All" || g.startsWith("Crate") || hidden.indexOf(g) === -1);
           document.getElementById("genre-chips").innerHTML = genres.map(g => {
             const key = g.startsWith("Crate") ? "Crate" : g;
             const active = state.genre === key;
@@ -1718,6 +1754,7 @@
           const q = state.search.trim().toLowerCase();
           const anchor = state.mixAnchorId ? TRACKS.find(t => t.id === state.mixAnchorId) : null;
           return TRACKS.filter(t => {
+            if (isHiddenHere(t)) return false;
             if (state.genre === "Crate" && !state.favorites.has(t.id)) return false;
             if (state.genre !== "All" && state.genre !== "Crate" && t.genre !== state.genre) return false;
             if (anchor) {
@@ -1748,54 +1785,101 @@
           `;
         }
 
-        // ---------- Region: what each market actually plays ----------
+        // ---------- Region rules: what each market actually plays ----------
+        // Two kinds of entry share one shape. `kind: "country"` is a single
+        // market keyed by its ISO country code; `kind: "region"` bundles
+        // several countries under one content rule (East Europe = Belarus +
+        // Russia + …, Asia = China + Singapore + …). Every entry carries
+        // `hidden`, the genres that are irrelevant there and therefore not
+        // shown at all — ranking alone is not a regional catalog.
         // Order inside genres/artists is a ranking, not a set: the first
         // entry outranks the second, which is why regionScore() subtracts.
         const REGIONS = {
           CN: {
+            kind: "country", countries: ["CN"],
             en: "China", native: "中国", lang: "zh-CN", pick: "推荐",
             tag: "中国热门", note: "深夜氛围与旋律合成器最受欢迎，BPM 多在 90–112。",
             genres: ["Ambient", "Synthwave"], artists: ["Sora Takahashi", "Nadia Lin"], bpm: [88, 112],
+            hidden: ["House"],
           },
           US: {
+            kind: "country", countries: ["US"],
             en: "United States", native: "United States", lang: "en-US", pick: "TOP PICK",
             tag: "Trending in the US", note: "Hard techno and breakbeat move fastest; 130–150 BPM drives most carts.",
             genres: ["Techno", "Breakbeat"], artists: ["Kaelen Voss", "Nadia Lin"], bpm: [126, 150],
+            hidden: ["Ambient"],
           },
           BY: {
+            kind: "country", countries: ["BY"],
             en: "Belarus", native: "Беларусь", lang: "be-BY", pick: "ТОП",
             tag: "Тренды Беларуси", note: "Хаус і тэхно — аснова беларускіх плэйлістаў, 120–132 BPM.",
             genres: ["House", "Techno"], artists: ["Marek Novak", "Elena Vance"], bpm: [118, 135],
+            hidden: ["Synthwave"],
           },
           RU: {
+            kind: "country", countries: ["RU"],
             en: "Russia", native: "Россия", lang: "ru-RU", pick: "ТОП",
             tag: "Тренды России", note: "Хаус и техно держат чарты; чаще всего берут 120–132 BPM.",
             genres: ["House", "Techno"], artists: ["Marek Novak", "Kaelen Voss"], bpm: [118, 134],
+            hidden: ["Breakbeat"],
           },
           GB: {
+            kind: "country", countries: ["GB"],
             en: "United Kingdom", native: "United Kingdom", lang: "en-GB", pick: "TOP PICK",
             tag: "Trending in the UK", note: "Breakbeat leads; 132–142 BPM and club-ready keys sell first.",
             genres: ["Breakbeat", "Techno"], artists: ["Nadia Lin", "Kaelen Voss"], bpm: [128, 144],
+            hidden: ["Ambient"],
           },
           FR: {
+            kind: "country", countries: ["FR"],
             en: "France", native: "France", lang: "fr-FR", pick: "TOP",
             tag: "Tendances en France", note: "La house et l'ambient voyagent le mieux, autour de 118–126 BPM.",
             genres: ["House", "Ambient"], artists: ["Elena Vance", "Nadia Lin"], bpm: [114, 128],
+            hidden: ["Techno"],
           },
           IT: {
+            kind: "country", countries: ["IT"],
             en: "Italy", native: "Italia", lang: "it-IT", pick: "TOP",
             tag: "Di tendenza in Italia", note: "Synthwave e house guidano gli ascolti, 105–125 BPM.",
             genres: ["Synthwave", "House"], artists: ["Elena Vance", "Marek Novak"], bpm: [104, 126],
+            hidden: ["Breakbeat"],
           },
           DE: {
+            kind: "country", countries: ["DE"],
             en: "Germany", native: "Deutschland", lang: "de-DE", pick: "TOP",
             tag: "Trends in Deutschland", note: "Techno ist der Kern; 130–145 BPM dominieren die Warenkörbe.",
             genres: ["Techno", "House"], artists: ["Kaelen Voss", "Marek Novak"], bpm: [128, 146],
+            hidden: ["Synthwave"],
           },
           AU: {
+            kind: "country", countries: ["AU"],
             en: "Australia", native: "Australia", lang: "en-AU", pick: "TOP PICK",
             tag: "Trending in Australia", note: "Synthwave and breakbeat; 110–135 BPM with warm keys.",
             genres: ["Synthwave", "Breakbeat"], artists: ["Sora Takahashi", "Nadia Lin"], bpm: [108, 136],
+            hidden: ["House"],
+          },
+
+          // ---- Multi-country regions: one content rule, several countries ----
+          EAST: {
+            kind: "region", countries: ["BY", "RU", "UA", "KZ", "AM", "GE", "MD"],
+            en: "East Europe", native: "East Europe", lang: "ru-RU", pick: "ТОП",
+            tag: "East Europe picks", note: "House and techno across the region; 118–134 BPM.",
+            genres: ["House", "Techno"], artists: ["Marek Novak", "Kaelen Voss"], bpm: [116, 136],
+            hidden: ["Ambient"],
+          },
+          ASIA: {
+            kind: "region", countries: ["CN", "SG", "HK", "TW", "MO", "MY"],
+            en: "Asia", native: "Asia", lang: "zh-CN", pick: "推薦",
+            tag: "Asia picks", note: "Ambient and melodic synth lead; 90–115 BPM.",
+            genres: ["Ambient", "Synthwave"], artists: ["Sora Takahashi", "Nadia Lin"], bpm: [88, 116],
+            hidden: ["Techno"],
+          },
+          WEST: {
+            kind: "region", countries: ["FR", "IT", "DE", "NL", "BE", "CH", "AT", "ES", "PT", "IE", "LU"],
+            en: "West Europe", native: "West Europe", lang: "en-GB", pick: "TOP",
+            tag: "West Europe picks", note: "House and techno dominate; 120–140 BPM.",
+            genres: ["House", "Techno"], artists: ["Elena Vance", "Kaelen Voss"], bpm: [118, 142],
+            hidden: ["Ambient"],
           },
         };
 
@@ -1809,14 +1893,23 @@
 
         let regionManual = false;
 
-        const COUNTRY_REGIONS = {
-          CN: "CN", US: "US", BY: "BY", RU: "RU", GB: "GB", FR: "FR", IT: "IT", DE: "DE", AU: "AU",
-        };
+        // Country -> zone. A country with its own market entry wins, otherwise
+        // the region entry that lists it applies, and anything unrecognised
+        // falls back to the US rule. This is the single place that turns a
+        // detected country code into the content rule to apply.
+        function zoneForCountry(code) {
+          const cc = String(code || "").toUpperCase();
+          if (REGIONS[cc] && REGIONS[cc].kind === "country") return cc;
+          for (const [id, cfg] of Object.entries(REGIONS)) {
+            if (cfg.kind === "region" && cfg.countries.includes(cc)) return id;
+          }
+          return "US";
+        }
 
-        // Zones that map onto exactly one of the nine markets. Deliberately
-        // absent: zones shared by several markets (Monaco, Luxembourg, Hong
-        // Kong, Taipei) and everything outside the catalog's nine, so a guess
-        // never claims a region the visitor did not ask for.
+        // Zones that map onto exactly one of the single-country markets.
+        // Deliberately absent: zones shared by several markets (Monaco,
+        // Luxembourg, Hong Kong, Taipei) and every country outside the nine,
+        // so a guess never claims a market the visitor did not ask for.
         const TIMEZONE_REGIONS = [
           ["Asia/Shanghai", "CN"], ["Asia/Urumqi", "CN"],
           ["Europe/Minsk", "BY"],
@@ -1831,7 +1924,7 @@
           ["Australia/", "AU"],
         ];
 
-        function detectFromTimezone() {
+        function detectCountryFromTimezone() {
           let tz = "";
           try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* no Intl */ }
           if (!tz) return null;
@@ -1839,7 +1932,7 @@
           return hit ? hit[1] : null;
         }
 
-        function detectFromLanguages() {
+        function detectCountryFromLanguages() {
           const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(l => String(l).toLowerCase());
           for (const l of langs) {
             if (l.startsWith("zh")) return "CN";
@@ -1853,6 +1946,10 @@
             if (l.startsWith("en")) return "US";
           }
           return "US";
+        }
+
+        function detectCountry() {
+          return detectCountryFromTimezone() || detectCountryFromLanguages() || "US";
         }
 
         async function fetchCountryByIp() {
@@ -1882,7 +1979,7 @@
             regionManual = localStorage.getItem(REGION_MANUAL_STORAGE) === "1";
           } catch (e) { /* storage blocked */ }
           if (stored && REGIONS[stored] && regionManual) return stored;
-          return detectFromTimezone() || detectFromLanguages() || (stored && REGIONS[stored] ? stored : "US");
+          return zoneForCountry(detectCountry());
         }
 
         function rememberRegion(code, manual) {
@@ -1893,13 +1990,19 @@
         }
 
         // Runs after the first paint, never before it: a slow or blocked IP
-        // lookup must not delay the catalog.
+        // lookup must not delay the catalog. A country shared by a region
+        // resolves through zoneForCountry(), so Belarus lands on East Europe
+        // only when no Belarus market entry exists.
         async function refineRegionByCountry() {
           if (regionManual) return;
           const country = await fetchCountryByIp();
           if (!country || regionManual) return;
-          const mapped = COUNTRY_REGIONS[String(country).toUpperCase()];
-          if (!mapped || mapped === state.region) return;
+          const cc = String(country).toUpperCase();
+          if (cc === state.country) return;
+          state.country = cc;
+          document.documentElement.setAttribute("data-country", cc);
+          const mapped = zoneForCountry(cc);
+          if (mapped === state.region) return;
           applyRegion(mapped, { auto: true });
         }
 
@@ -1937,8 +2040,27 @@
             note.textContent = cfg.note;
             note.setAttribute("lang", cfg.lang);
           }
+          // A genre the zone does not carry leaves a dead tab behind if it was
+          // the active one, so the view falls back to All before the chips
+          // are rebuilt without that genre.
+          const hidden = hiddenGenres();
+          if (hidden.indexOf(state.genre) > -1) state.genre = "All";
+          const pill = document.getElementById("region-strip-hide");
+          if (pill) {
+            const count = TRACKS.filter(isHiddenHere).length;
+            if (count > 0) {
+              pill.hidden = false;
+              pill.textContent = `${count} ${count === 1 ? "track" : "tracks"} not carried here`;
+              pill.setAttribute("title", `Hidden for this region: ${hidden.join(", ")}`);
+            } else {
+              pill.hidden = true;
+              pill.removeAttribute("title");
+            }
+          }
           document.querySelectorAll("[data-region-open]").forEach(btn => {
-            btn.setAttribute("aria-label", `Choose region — currently ${cfg.en}`);
+            btn.setAttribute("aria-label", cfg.kind === "region"
+              ? `Choose region — currently ${cfg.en} (${cfg.countries.length} countries)`
+              : `Choose region — currently ${cfg.en}`);
           });
         }
 
@@ -1949,11 +2071,15 @@
           if (options.manual) regionManual = true;
           if (options.persist !== false) rememberRegion(code, regionManual);
           paintRegion();
+          renderHero();
+          renderChips();
           renderCatalog();
+          renderAlbum();
           if (options.announce !== false) {
+            const name = REGIONS[code].en;
             showToast(options.auto
-              ? `Region detected: ${REGIONS[code].en} — catalog re-ranked`
-              : `Region set to ${REGIONS[code].en} — catalog re-ranked`);
+              ? `Region detected: ${name} — catalog adapted`
+              : `Region set to ${name} — catalog adapted`);
           }
         }
 
@@ -1964,18 +2090,38 @@
           return Array.from(document.querySelectorAll("#region-menu .region-opt"));
         }
 
+        function zoneCodes(cfg) {
+          const list = cfg.countries || [];
+          const shown = list.slice(0, 3).join(" · ");
+          const rest = list.length - 3;
+          return rest > 0 ? `${shown} +${rest}` : shown;
+        }
+
         function buildRegionMenu() {
           const menu = document.getElementById("region-menu");
-          menu.innerHTML = Object.entries(REGIONS).map(([code, cfg]) => {
+          const entries = Object.entries(REGIONS);
+          const row = ([code, cfg]) => {
             const selected = code === state.region;
-            const sub = cfg.native !== cfg.en ? `<span class="region-opt-en">${cfg.en}</span>` : "";
+            const isZone = cfg.kind === "region";
+            // Markets show their English name; bundles show a short code
+            // group. The tail becomes a count so the column never grows past
+            // the menu on a phone, and the full list lives in the tooltip.
+            const right = isZone ? zoneCodes(cfg) : (cfg.native !== cfg.en ? cfg.en : "");
+            const full = isZone ? cfg.countries.join(" · ") : "";
             return `
-              <button type="button" class="region-opt" role="option" data-region="${code}" aria-selected="${selected}" tabindex="-1">
+              <button type="button" class="region-opt" role="option" data-region="${code}" aria-selected="${selected}" tabindex="-1"${full ? ` title="${full}"` : ""}>
                 <span class="region-opt-native" lang="${cfg.lang}">${cfg.native}</span>
-                ${sub}
+                ${right ? `<span class="region-opt-en${isZone ? " region-opt-codes" : ""}">${right}</span>` : ""}
                 <svg class="region-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>
               </button>`;
-          }).join("");
+          };
+          const markets = entries.filter(([, cfg]) => cfg.kind !== "region");
+          const zones = entries.filter(([, cfg]) => cfg.kind === "region");
+          menu.innerHTML = markets.map(row).join("")
+            + (zones.length
+              ? `<div class="region-menu-sep" role="separator"></div><div class="region-menu-label">Region bundles</div>`
+              : "")
+            + zones.map(row).join("");
         }
 
         // Fixed-position menu: anchor to the trigger that opened it, then flip
@@ -2141,7 +2287,13 @@
 
         // Album spotlight: track count, total duration and bundle price stay in sync with TRACKS
         function renderAlbum() {
-          const albumTracks = TRACKS.filter(t => t.album === "Neon Cartography");
+          // The album spotlight obeys the region too: it lists only what this
+          // zone carries and steps aside entirely when nothing is left.
+          const section = document.getElementById("album");
+          const albumTracks = TRACKS.filter(t => t.album === "Neon Cartography" && !isHiddenHere(t));
+          if (!albumTracks.length) { section.hidden = true; return; }
+          section.hidden = false;
+          state.albumIds = albumTracks.map(t => t.id);
           const totalSec = albumTracks.reduce((sum, t) => sum + t.durSec, 0);
           const totalPrice = albumTracks.reduce((sum, t) => sum + t.price, 0);
           document.getElementById("album-meta").textContent =
@@ -2540,19 +2692,20 @@
           showToast(`Signed in as ${name}`);
         });
 
-        document.getElementById("hero-play-btn").addEventListener("click", () => togglePlay("t1"));
-        // Add the whole EP to cart: tracks resolved by album name, no hardcoded ids
+        document.getElementById("hero-play-btn").addEventListener("click", () => togglePlay(state.heroLeadId || "t1"));
+        // Add whatever the hero is currently showing: ids come from renderHero, so a
+        // single, an EP and a region-filtered EP all work without special cases
         document.getElementById("hero-add-ep").addEventListener("click", () => {
-          TRACKS.filter(t => t.album === "Subzero Telemetry EP").forEach(t => {
-            if (!state.owned.has(t.id) && !state.cart.some(c => c.id === t.id)) state.cart.push({ id: t.id, format: "flac" });
+          (state.heroIds || []).forEach(id => {
+            if (!state.owned.has(id) && !state.cart.some(c => c.id === id)) state.cart.push({ id, format: "flac" });
           });
           renderShopState();
           openCartDrawer();
         });
-        // Add the whole album to cart
+        // Add the whole album to cart — visible tracks only, per the current zone
         document.getElementById("album-add-all").addEventListener("click", () => {
-          TRACKS.filter(t => t.album === "Neon Cartography").forEach(t => {
-            if (!state.owned.has(t.id) && !state.cart.some(c => c.id === t.id)) state.cart.push({ id: t.id, format: "flac" });
+          (state.albumIds || []).forEach(id => {
+            if (!state.owned.has(id) && !state.cart.some(c => c.id === id)) state.cart.push({ id, format: "flac" });
           });
           renderShopState();
           openCartDrawer();
@@ -2572,14 +2725,20 @@
         });
         document.getElementById("add-crate-btn").addEventListener("click", () => {
           let added = 0;
+          let skipped = 0;
           state.favorites.forEach(id => {
+            const t = TRACKS.find(x => x.id === id);
+            // A Crate outlives a region change, so what this zone does not
+            // carry stays out of the cart rather than sneaking back in.
+            if (!t || isHiddenHere(t)) { skipped++; return; }
             if (!state.owned.has(id) && !state.cart.some(c => c.id === id)) {
               state.cart.push({ id, format: "flac" });
               added++;
             }
           });
           renderShopState();
-          showToast(added > 0 ? `Added ${added} Crate track(s) to cart.` : "All Crate tracks are already in cart or owned.", "Open Cart", openCartDrawer);
+          const note = skipped > 0 ? `, ${skipped} not carried in ${REGIONS[state.region].en}` : "";
+          showToast(added > 0 ? `Added ${added} Crate track(s) to cart${note}.` : `All Crate tracks are already in cart or owned${note}.`, "Open Cart", openCartDrawer);
         });
         document.getElementById("footer-mix-link").addEventListener("click", () => {
           state.mixAnchorId = "t1";
@@ -2790,6 +2949,8 @@
         // Region must be settled before the first render so the grid is
         // already ranked when it paints; the country lookup then refines it
         // in the background and may re-rank once more.
+        state.country = detectCountry();
+        document.documentElement.setAttribute("data-country", state.country);
         state.region = loadRegion();
         paintRegion();
         renderAll();
