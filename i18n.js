@@ -93,16 +93,28 @@
     }
   }
 
+  var ORIG_DOC = null;
   function translateDocumentChrome() {
+    if (!ORIG_DOC) {
+      var od0 = document.querySelector('meta[name="description"]');
+      var ot0 = document.querySelector('meta[property="og:title"]');
+      var og0 = document.querySelector('meta[property="og:description"]');
+      ORIG_DOC = {
+        title: document.title,
+        desc: od0 ? od0.getAttribute("content") : "",
+        ogt: ot0 ? ot0.getAttribute("content") : "",
+        ogd: og0 ? og0.getAttribute("content") : ""
+      };
+    }
     var meta = LANGS.filter(function (l) { return l.code === current; })[0] || LANGS[1];
     document.documentElement.setAttribute("data-lang", current);
     document.documentElement.setAttribute("lang", meta.htmlLang);
     var t = table();
-    /* page-scoped keys win: "@title@faq.html"; fall back to the global ones */
+    /* page-scoped keys win: "@title@faq.html"; fall back to the global ones, then the original English */
     var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
     if (!page || page === "") page = "index.html";
-    var title = t["@title@" + page] || t["@title"];
-    var description = t["@description@" + page] || t["@description"];
+    var title = t["@title@" + page] || t["@title"] || ORIG_DOC.title;
+    var description = t["@description@" + page] || t["@description"] || ORIG_DOC.desc;
     if (title) document.title = title;
     var desc = document.querySelector('meta[name="description"]');
     if (desc && description) desc.setAttribute("content", description);
