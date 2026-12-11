@@ -1,0 +1,82 @@
+# faq.html — 81 条
+[text] FAQ &amp; Feedback | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] Catalog
+[text] Formats Guide
+[text] Mixing Guide
+[text] FAQ
+[text] Checklist
+[text] Blog
+[text] Dark
+[text] Help &amp; Feedback
+[text] Questions, answered. Feedback, welcome.
+[text] Everything about buying, downloading and keeping your TuneDrop music — and a direct line to tell us what should be better.
+[text] Frequently Asked Questions
+[text] Search the answers, or open a question to read more.
+[text] No question matches that search yet. Try a shorter word, or send it through the feedback form — we read every message.
+[text] Buying &amp; Downloads
+[text] What do I get when I buy a track?
+[text] You own the track forever. Every purchase unlocks all three DRM-free formats — FLAC 24-bit, WAV and MP3 320 — in
+[text] your permanent library
+[text] , ready to download as many times as you need. There is no subscription and no streaming lock-in.
+[text] Can I preview a track before buying?
+[text] Yes. Every track in the
+[text] catalog
+[text] has a free preview in the player at the bottom of the page, including an A–B loop so DJs can check transitions before they commit.
+[text] How do refunds work?
+[text] If a file is corrupted or the wrong track was delivered, contact Studio Support through the feedback form and we will replace the file or refund the purchase. Because downloads cannot be “returned”, please preview carefully before buying.
+[text] Formats &amp; Quality
+[text] FLAC, WAV or MP3 — which should I download?
+[text] FLAC 24-bit is our recommendation: it is bit-perfect lossless and about half the size of WAV. Choose WAV if your CDJ or sampler loads uncompressed files fastest, and MP3 320 for phones and small players. Our
+[text] complete formats guide
+[text] compares storage for a whole crate.
+[text] Do files include tags and cover art?
+[text] Yes. Files carry full metadata — title, artist, BPM, Camelot key and embedded cover art — so Rekordbox, Serato, Traktor and Roon can read them without extra tagging work.
+[text] What do the Camelot keys like “8A” mean?
+[text] Camelot keys label each track’s musical key so DJs can mix harmonically. Tracks with the same number, or one step either side, usually blend smoothly. Click any key pill in the catalog to find matching tracks, or read the
+[text] complete harmonic mixing guide
+[text] Library, Licence &amp; Artists
+[text] Can I play TuneDrop tracks in a DJ set or stream?
+[text] Yes — purchases include public performance in DJ sets and livestreams. Using a track inside a commercial video, advert or game needs a separate sync licence; message the artist through Studio Chat and they can quote you directly.
+[text] How much do artists earn?
+[text] Artists keep 88% of every sale. TuneDrop takes a small cut only to cover payment processing and hosting, which is why buying here supports musicians far more than a stream does.
+[text] Can I talk to an artist about stems or mastering?
+[text] Yes. Open Studio Chat from the home page and message Kaelen Voss, Nadia Lin, Sora Takahashi or Studio Support about stems, licensing and mastering notes.
+[text] Send Feedback
+[text] Found a bug, missing a feature, or just want to say a track moved you? Tell us here.
+[text] Your name
+[text] Please add your name.
+[text] Email
+[text] Please add a valid email so we can reply.
+[text] Topic
+[text] General feedback
+[text] Bug report
+[text] Feature request
+[text] Catalog &amp; music
+[text] Artist question
+[text] Order &amp; downloads
+[text] How was your experience?
+[text] Message
+[text] Please write a short message (at least 10 characters).
+[text] This demo page saves feedback in your browser on this device, so you can see exactly what was sent. Nothing is uploaded.
+[text] © 2026 TuneDrop · 100% DRM-Free Audio
+[text] Library
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Switch to light theme
+[aria-label] Frequently asked questions
+[placeholder] Search questions, e.g. FLAC, refund, licence...
+[aria-label] Search frequently asked questions
+[aria-label] Feedback form
+[placeholder] Alex Chen
+[placeholder] alex@studio.audio
+[aria-label] Rate your experience from 1 to 5
+[aria-label] 1 star
+[aria-label] 2 stars
+[aria-label] 3 stars
+[aria-label] 4 stars
+[aria-label] 5 stars
+[placeholder] What happened, what did you expect, and what would make TuneDrop better?
+[aria-label] Footer
+[str] . We reply to 

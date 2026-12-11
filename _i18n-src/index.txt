@@ -1,0 +1,261 @@
+# index.html — 260 条
+[text] DRM-Free Music Downloads — FLAC, WAV & MP3 | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] 01 Catalog
+[text] 02 Spotlight
+[text] 03 Formats
+[text] 04 Library
+[text] 05 Guides
+[text] 06 FAQ
+[text] 07 Blog
+[text] United States
+[text] Chat
+[text] Sign in
+[text] Dark
+[text] 100% DRM-Free Audio · No subscription
+[text] 24-bit Lossless · Direct to Artist · Zero DRM
+[text] Own every track forever in studio master quality.
+[text] Buy once in FLAC, WAV, or MP3 320. No monthly lock-in, no streaming compression, and direct artist chat &amp; stem notes included.
+[text] Explore Catalog
+[text] Preview Spotlight
+[text] 24-bit / 96 kHz FLAC
+[text] Camelot Harmonic Keys
+[text] 88% Artist Payout
+[text] Featured EP
+[text] Subzero Telemetry
+[text] by
+[text] Kaelen Voss
+[text] 4 tracks · 24-bit FLAC · 126–130 BPM
+[text] Add Full EP to Cart · $5.99
+[text] Browse
+[text] Catalog
+[text] Click any artist for their studio dossier &amp; chat, or click a Camelot key pill (e.g. 8A) to find harmonic DJ mix matches.
+[text] Add Crate to Cart
+[text] Reset filters
+[text] Trending
+[text] Loading this region's picks…
+[text] Featured
+[text] Album Spotlight
+[text] Neon Cartography
+[text] Nadia Lin
+[text] 4 tracks · 21:08 total · Released Nov 2026 · 24-bit/48kHz
+[text] Buy Album · $5.49
+[text] Chat with Nadia Lin
+[text] Compare
+[text] Formats &amp; Storage
+[text] Every purchase unlocks all three DRM-free formats in your permanent library. Click a format to compare its storage below, or start with the
+[text] complete formats guide
+[text] MP3 320 kbps
+[text] 320 kbps
+[text] CBR Stereo · Universal Compatibility
+[text] Tiny footprint (~2.4 MB/min)
+[text] Full ID3v2.4 &amp; embedded cover art
+[text] FLAC 24-bit / 96 kHz
+[text] Lossless
+[text] Bit-perfect studio master · Recommended
+[text] ~50% smaller than uncompressed WAV
+[text] Native Rekordbox, Serato &amp; Roon tags
+[text] WAV 24-bit PCM
+[text] Uncompressed
+[text] Zero decoding overhead for DJs &amp; DAWs
+[text] Instant CDJ &amp; hardware sampler load
+[text] Raw 24-bit / 48–96 kHz waveform
+[text] Storage Footprint Estimator
+[text] Estimate USB stick or SSD space needed for your lossless DJ crate.
+[text] Tracks:
+[text] Owned
+[text] Your Library
+[text] Owned tracks are ready for instant DRM-free download in any format.
+[text] Learn
+[text] Cornerstone Guides
+[text] Two topics, each starting from one main guide — general first, then more precise, then detailed.
+[text] DRM-Free Music Formats
+[text] FLAC, WAV and MP3 compared, with storage numbers, tags and backups — the complete formats guide.
+[text] Read the Guide
+[text] Harmonic Mixing
+[text] Camelot keys, compatible transitions and a workflow for building a set that flows.
+[text] Support
+[text] Help, Checklist &amp; Blog
+[text] Answers before you buy, a step-by-step checklist after you download, and short reads from the TuneDrop team.
+[text] FAQ &amp; Feedback
+[text] Questions about formats, licences, refunds and artist payouts — plus a form to tell us what to improve.
+[text] Open FAQ
+[text] Download Checklist
+[text] Preview, buy, back up and get gig-ready. Tick each step off and your progress is saved on your device.
+[text] Open Checklist
+[text] Blog
+[text] Two topic pyramids — music formats and DJ mixing — each read from its cornerstone guide down to detailed articles.
+[text] Read the Blog
+[text] Questions about stems, licensing, or mastering?
+[text] Message any TuneDrop artist directly or ask Studio Support in real time.
+[text] Open Studio Chat
+[text] Independent DRM-free lossless music store. Built for collectors, DJs, and sound designers.
+[text] Explore
+[text] Formats Guide
+[text] Mixing Guide
+[text] Checklist
+[text] Features
+[text] Harmonic Mix Finder
+[text] Permanent Library
+[text] Storage Estimator
+[text] Artists
+[text] Sora Takahashi
+[text] Legal
+[text] Privacy
+[text] Terms
+[text] Refunds
+[text] © 2026 TuneDrop
+[text] 100% DRM-Free Audio
+[text] Web Audio Synth Preview
+[text] PREVIEW · 24-BIT
+[text] Set A
+[text] Set B
+[text] Clear Loop
+[text] A-B Loop: Off
+[text] Speed
+[text] Find Mix Match
+[text] Your Cart
+[text] Artist &amp; Studio Chat
+[text] Send
+[text] Sign in to TuneDrop
+[text] Sync your library, crate favorites, and artist chat across sessions.
+[text] Display Name
+[text] Email
+[text] Continue
+[aria-label] Site navigation
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Choose region
+[aria-label] Open artist & studio chat
+[aria-label] Open cart
+[aria-label] Switch to light theme
+[aria-label] Featured Release
+[placeholder] Search tracks, artists, BPM, or Camelot key (e.g. 8A, Kaelen, Ambient)...
+[aria-label] Search catalog
+[aria-label] Filter catalog
+[aria-label] Select MP3 320 kbps format
+[aria-label] Select FLAC 24-bit format
+[aria-label] Select WAV 24-bit format
+[aria-label] Audio preview player
+[aria-label] Play or pause
+[title] Click to seek
+[aria-label] Shopping cart
+[aria-label] Close cart
+[aria-label] Artist & Studio Chat
+[aria-label] Close chat
+[placeholder] Message artist or support...
+[aria-label] Close artist card
+[aria-label] Close track details
+[aria-label] Close sign in
+[aria-label] Region
+[title] Save to Crate
+[title] Find harmonic mix matches
+[tpl] ; } // ---------- Region rules: what each market actually plays ---------- // Two kinds of entry share one shape. 
+[tpl]  is a single // market keyed by its ISO country code; 
+[tpl]  bundles // several countries under one content rule (East Europe = Belarus + // Russia + …, Asia = China + Singapore + …). Every entry carries // 
+[tpl] ; }).join("") + 
+[tpl] ; foot.innerHTML = 
+[str] Deep Techno · Modular Electro
+[str] Elektron Analog Rytm, Prophet-6, Ableton Live 12
+[str] 24-bit / 96 kHz Analog Tape Sum
+[str] Berlin-based sound designer and hardware live act crafting sub-heavy warehouse rhythms and crisp modular telemetry.
+[str] Yes! All 4 tracks on Subzero Telemetry include 24-bit drum & synth stems for personal DJ edits once purchased.
+[str] Recorded through an Analog Rytm MKII and Prophet-6 into an SSL SiX, mastered at -8.5 LUFS.
+[str] Thanks for reaching out! Working on a 3-track dub EP for next month — happy to answer any key or stem questions.
+[str] Melodic Breakbeat · Ambient Bass
+[str] Moog Subsequent 37, Strymon BigSky, Logic Pro
+[str] 24-bit / 48 kHz True-Peak -1.0 dB
+[str] Producer and spatial audio composer blending warm analog pads with crisp UK breakbeat percussion.
+[str] Neon Cartography stems are available on request right here — just drop your order ID after checkout!
+[str] The lead arps on Neon Cartography are all Moog Subsequent 37 tracked dry through a Neve 1073.
+[str] Hey! Glad you're listening to Neon Cartography. Let me know which track you're mixing in your set!
+[str] OP-1 Field, Soma Pulsar-23, Max/MSP
+[str] 24-bit / 96 kHz Dynamic Range DR11
+[str] Tokyo electro-acoustic artist building generative field-recording textures and delicate glitch percussion.
+[str] I share raw Max/MSP patch notes and field-recording stems with everyone who picks up the lossless FLAC.
+[str] Built around Sony PCM-D100 Tokyo rain recordings layered with OP-1 Field tape loops.
+[str] Hello from Tokyo! Feel free to ask about the tuning or ambient textures in my tracks.
+[str] Marek Novak
+[str] Minimal House · Dub Tech
+[str] Roland TR-909, Roland Juno-106, Cubase
+[str] 24-bit / 48 kHz Vinyl-Ready Cut
+[str] Minimalist groove architect focused on hypnotic dub chords, swung hats, and club-tested low end.
+[str] Every track comes with DJ-friendly 64-bar intro/outro WAVs alongside the full master.
+[str] Classic Juno-106 chorus into a Space Echo RE-201 for all the dub stabs.
+[str] Appreciate the support! Drop me a line if you need BPM or harmonic transition tips.
+[str] Elena Vance
+[str] Synthwave · Progressive Electro
+[str] Sequential OB-6, Arturia PolyBrute, Reaper
+[str] 24-bit / 96 kHz Hybrid Mastering
+[str] Montreal synth composer writing widescreen arpeggiated anthems and late-night driving instrumentals.
+[str] Commercial sync & remix licensing is available directly — tell me about your project!
+[str] The basslines are OB-6 stacked with a clean sine sub in Reaper.
+[str] Hey there! Thanks for checking out my catalog on TuneDrop.
+[str] Bit-perfect lossless master
+[str] TuneDrop Support
+[str] Hi! Need help with 24-bit FLAC downloads, Rekordbox tagging, or commercial licensing?
+[str] Hey! Thanks for checking out Subzero Telemetry. Ask me anything about the modular setup or stems.
+[str] Welcome! Happy to share BPM transition ideas or Neon Cartography production notes.
+[str] Hello from Tokyo — let me know if you want the field-recording notes for Shibuya Rain Loop.
+[str] Hey DJ! Ask if you need extended club intro WAVs for Velvet Dub 04.
+[str] Hi! Feel free to ask about OB-6 synth patches or sync licensing.
+[str] Already in your library — scroll to Library to download.
+[str] Removed from cart.
+[str] Open Cart
+[str] Removed from your Crate.
+[str] Saved to your Crate ♥
+[str] Featured Single
+[str] mini-num tnum
+[str] mini-dur tnum
+[str] mini-price tnum
+[str] Add Single
+[str] Add Full EP
+[str] btn btn-ghost btn-small
+[str] TOP PICK
+[str] Trending in the US
+[str] Hard techno and breakbeat move fastest; 130–150 BPM drives most carts.
+[str] United Kingdom
+[str] Trending in the UK
+[str] Breakbeat leads; 132–142 BPM and club-ready keys sell first.
+[str] Tendances en France
+[str] La house et l'ambient voyagent le mieux, autour de 118–126 BPM.
+[str] Di tendenza in Italia
+[str] Synthwave e house guidano gli ascolti, 105–125 BPM.
+[str] Trends in Deutschland
+[str] Techno ist der Kern; 130–145 BPM dominieren die Warenkörbe.
+[str] Trending in Australia
+[str] Synthwave and breakbeat; 110–135 BPM with warm keys.
+[str] East Europe
+[str] East Europe picks
+[str] House and techno across the region; 118–134 BPM.
+[str] Asia picks
+[str] Ambient and melodic synth lead; 90–115 BPM.
+[str] West Europe
+[str] West Europe picks
+[str] House and techno dominate; 120–140 BPM.
+[str] apill tnum
+[str] card-price tnum
+[str] calc-size tnum
+[str] btn btn-primary btn-small
+[str] btn btn-ghost btn-block
+[str] cart-price tnum
+[str] sum-row total
+[str] btn btn-primary btn-block
+[str] Follow Artist
+[str] btn btn-primary
+[str] Already in Library
+[str] Remove from Cart
+[str] btn btn-ghost
+[str] How do 24-bit FLAC downloads work?
+[str] Can I re-download later?
+[str] Artist payout split?
+[str] Are stems included?
+[str] What studio gear did you use?
+[str] Any upcoming releases?
+[str] Every purchase unlocks instant, unlimited DRM-free downloads in FLAC 24-bit, WAV 24-bit, and MP3 320.
+[str] Artists keep 88% of every track and EP sale directly, with zero streaming middlemen.
+[str] Got it! Your Library keeps all purchased masters permanently available whenever you sign in.
+[str] Signed out.
+[str] Alex Chen
+[str] Purchase complete! Tracks unlocked in your Library.

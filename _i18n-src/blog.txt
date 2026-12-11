@@ -1,0 +1,84 @@
+# blog.html — 83 条
+[text] Blog | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] Catalog
+[text] Formats Guide
+[text] Mixing Guide
+[text] Blog
+[text] FAQ
+[text] Dark
+[text] TuneDrop Blog
+[text] Two topics, each built like a pyramid.
+[text] Every topic starts from one cornerstone guide — the general picture — then goes deeper: more precise articles first, detailed ones after. Pick a topic and read top-down.
+[text] All topics
+[text] Music Formats
+[text] DJ Mixing
+[text] Topic 1 · Music Formats
+[text] Cornerstone first, then precise, then detailed.
+[text] Cornerstone · General
+[text] DRM-Free Music Formats: The Complete Guide
+[text] What formats are, how FLAC, WAV and MP3 compare, and the storage and backup numbers behind the choice.
+[text] Read the Guide
+[text] More precise
+[text] 3 Dec 2026 · 4 min read
+[text] FLAC vs WAV vs MP3: which file should you keep?
+[text] All three are yours on TuneDrop, but they suit different jobs. Here is the simple way to choose.
+[text] FLAC and WAV hold exactly the same audio. The difference is storage: FLAC compresses the sound without losing anything, so a track takes roughly half the space. That makes FLAC 24-bit the best archive format for most listeners and DJs.
+[text] WAV still earns its place on CDJs and hardware samplers, because nothing needs decoding before playback. MP3 320 is the travel format — small, universal, and close enough for phones and car stereos.
+[text] Our advice: keep the FLAC as your master copy, export MP3s for portable players, and download WAV only for the tracks going into a live set.
+[text] Part of
+[text] Read more →
+[text] 20 Nov 2026 · 3 min read
+[text] Why DRM-free downloads still matter
+[text] A stream can disappear overnight. A file you own cannot. On ownership in the age of subscriptions.
+[text] Streaming libraries feel permanent until a licence expires and an album quietly vanishes. Downloads do not have that problem: once a DRM-free file is on your drive, no contract renegotiation can take it away.
+[text] Ownership also changes the maths for artists. One TuneDrop sale pays an artist roughly what thousands of streams do, and 88% of that sale goes to the musician.
+[text] That is the whole idea behind TuneDrop — buy once, keep forever, and know the artist was paid properly.
+[text] Detailed
+[text] 15 Nov 2026 · 4 min read
+[text] Back up your music library in three copies
+[text] One copy is a hope, not a backup. The 3-2-1 rule, adapted for a DJ crate.
+[text] The classic rule is three copies, on two different kinds of storage, with one copy somewhere else. For a music library that means your computer, an external drive, and a cloud folder or a drive at a friend’s studio.
+[text] Because TuneDrop purchases stay in your library for re-download, a lost laptop is an inconvenience rather than a disaster — but your playlists, cue points and tags only exist where you saved them.
+[text] Our download checklist walks through the backup step alongside the rest of the gig-ready routine.
+[text] Topic 2 · DJ Mixing
+[text] Harmonic Mixing: The Complete Guide
+[text] Why keys matter, the three Camelot moves, and a workflow for building a set that flows.
+[text] 28 Nov 2026 · 5 min read
+[text] Harmonic mixing with Camelot keys, explained simply
+[text] Those little 8A and 11B pills in the catalog are a shortcut to transitions that just work.
+[text] Every track sits in a musical key. When two keys clash, even a perfect beatmatch sounds wrong. The Camelot wheel turns keys into numbers and letters so compatible tracks are easy to spot.
+[text] The rule is short: same number and letter always works, one number up or down works, and switching letter at the same number lifts the energy. Click any key pill in the TuneDrop catalog and we filter the grid to matches for you.
+[text] Try it with the A–B loop in the preview player — loop the outro of one track against the intro of a match and listen for the moment the two keys settle together.
+[text] Detailed · Case
+[text] 24 Nov 2026 · 3 min read
+[text] Meet Nadia Lin: mapping neon cities in sound
+[text] The producer behind Neon Cartography talks field recordings, night trains and building an album like a map.
+[text] Nadia Lin recorded the city before she wrote a note of Neon Cartography. Station announcements, rain on awnings and the hum of late-night trams became the album’s raw material, stretched and tuned until they turned into pads and percussion.
+[text] “Each track is a district,” she says. “You should be able to walk from one to the next without the streetlights changing colour.” That is why the four tracks share keys and tempos that chain together in a set.
+[text] You can hear the whole album in the Album Spotlight on the home page, and message Nadia directly through Studio Chat.
+[text] 10 Nov 2026 · 3 min read
+[text] Kaelen Voss on Subzero Telemetry
+[text] Four tracks, 126–130 BPM, and a winter spent turning weather data into rhythm.
+[text] Subzero Telemetry began as a spreadsheet. Kaelen Voss fed a winter of temperature and pressure readings into a sequencer and let the coldest week of the year write the EP’s first bassline.
+[text] The result is precise but never sterile: synth lines bend like wind over ice, and every track sits between 126 and 130 BPM so the EP mixes as one continuous descent.
+[text] Preview the featured EP on the home page, then add the full release to your cart for $5.99.
+[text] No article matches that yet. Try another word, or browse both topics with the All topics filter.
+[text] Want a topic covered next?
+[text] Suggest a guide, an artist interview or a mixing question on the feedback page.
+[text] Send a Suggestion
+[text] © 2026 TuneDrop · 100% DRM-Free Audio
+[text] FAQ &amp; Feedback
+[text] Checklist
+[text] Library
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Switch to light theme
+[placeholder] Search articles, e.g. FLAC, Nadia, backup...
+[aria-label] Search blog articles
+[aria-label] Filter blog by topic
+[aria-label] Topic: Music Formats
+[aria-label] Topic: DJ Mixing
+[aria-label] Footer
+[str] Show less ↑

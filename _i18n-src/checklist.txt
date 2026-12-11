@@ -1,0 +1,68 @@
+# checklist.html — 67 条
+[text] Download Checklist | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] Catalog
+[text] Formats Guide
+[text] Mixing Guide
+[text] FAQ
+[text] Checklist
+[text] Blog
+[text] Dark
+[text] Step-by-step Checklist
+[text] From first preview to gig-ready, without missing a step.
+[text] Tick each step as you go. Your progress is saved on this device, so you can close the page and pick up where you left off.
+[text] steps complete
+[text] Reset
+[text] Print
+[text] All steps complete — your crate is downloaded, backed up and ready to play.
+[text] Before You Buy
+[text] Choose the right track, not just a good one.
+[text] Preview the full track
+[text] Use the A–B loop to test the intro and breakdown.
+[text] Check BPM and Camelot key
+[text] Same number, or one step either side, mixes smoothly.
+[text] Pick your main format
+[text] FLAC for quality and size, WAV for CDJs, MP3 for phones.
+[text] Estimate storage space
+[text] Use the estimator on the home page for a whole crate.
+[text] After Download
+[text] Make the files safe and easy to find.
+[text] Download from your library
+[text] Owned tracks stay available for re-download forever.
+[text] Check tags and cover art
+[text] Title, artist, BPM, key and artwork should all appear.
+[text] Back up in two places
+[text] One copy on your computer, one on a drive or cloud folder.
+[text] Sort into crates or playlists
+[text] Group by key, energy or event so sets build themselves.
+[text] Gig-Ready
+[text] The last checks before you press play in public.
+[text] Test in your DJ software
+[text] Load every track once in Rekordbox, Serato or Traktor.
+[text] Copy the set to USB
+[text] Bring a second USB — the first one always disappears.
+[text] Confirm your licence
+[text] DJ sets and streams are covered; adverts need sync rights.
+[text] Save support contact
+[text] Keep the FAQ page handy if a file ever misbehaves.
+[text] Add Step
+[text] Tip:
+[text] Not sure which format to keep? Read the
+[text] complete formats guide
+[text] , or check the
+[text] before you buy.
+[text] © 2026 TuneDrop · 100% DRM-Free Audio
+[text] FAQ &amp; Feedback
+[text] Library
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Switch to light theme
+[aria-label] Checklist progress
+[aria-label] Checklist completion
+[aria-label] Before you buy
+[aria-label] After download
+[aria-label] Gig ready
+[placeholder] Add your own step, e.g. Print the setlist
+[aria-label] Add your own checklist step
+[aria-label] Footer

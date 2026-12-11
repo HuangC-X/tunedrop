@@ -100,7 +100,18 @@
         .wrap { padding: 0 16px; }
       }
     </style>
-  </head>
+  <script>/* 语言预判：首帧前定语言，避免英文闪现 */
+(function(){var d=document.documentElement,q=null,raw="";
+try{raw=localStorage.getItem("tunedrop-lang")||"";}catch(e){}
+try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+var v=String(q||raw).toLowerCase();
+var l=v.indexOf("zh")===0?"zh":v.indexOf("ru")===0?"ru":v.indexOf("en")===0?"en":"";
+if(!l){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
+l=n.indexOf("zh")===0?"zh":n.indexOf("ru")===0?"ru":"en";}
+d.setAttribute("data-lang",l);
+if(l!=="en")d.setAttribute("data-i18n-pending","");})();
+</script>
+</head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site">
@@ -335,6 +346,8 @@
         }
       })();
     </script>
+<script src="i18n/dicts.js?v=20261211b" defer></script>
+  <script src="i18n.js?v=20261211b" defer></script>
   <script src="theme.js" defer></script>
   </body>
 </html>

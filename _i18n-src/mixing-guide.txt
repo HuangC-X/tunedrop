@@ -1,0 +1,73 @@
+# mixing-guide.html — 72 条
+[text] Harmonic Mixing: The Complete Guide | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] Catalog
+[text] Formats Guide
+[text] Mixing Guide
+[text] Blog
+[text] FAQ
+[text] Dark
+[text] Cornerstone Guide · DJ Mixing
+[text] Harmonic mixing, from first principles to a full set.
+[text] TuneDrop’s main guide to harmonic mixing: the general idea first, then the Camelot rules, then a practical workflow you can test in the preview player.
+[text] 1 · General
+[text] 2 · More precise
+[text] 3 · Detailed
+[text] Supporting articles
+[text] Level 1 · General
+[text] Why keys matter as much as beats
+[text] Beatmatching aligns two tracks in time;
+[text] harmonic mixing
+[text] aligns them in pitch. When two keys clash, even a perfectly beatmatched transition sounds wrong. When they agree, the join almost disappears.
+[text] The Camelot system labels every key with a number and a letter — 8A, 11B — so compatible tracks can be spotted at a glance. Every TuneDrop track shows its Camelot key in the
+[text] catalog
+[text] Level 2 · More precise
+[text] The three Camelot moves
+[text] Move
+[text] Example
+[text] Effect
+[text] Same key
+[text] Safest blend; the two tracks share one key
+[text] One step
+[text] 8A → 7A or 9A
+[text] Smooth move to a neighbouring key
+[text] Letter switch
+[text] Relative major/minor; lifts or settles the energy
+[text] Keep the tempo close as well: most blends work within about ±6% BPM. Click any Camelot pill in the catalog and TuneDrop filters the grid to harmonically compatible tracks for you.
+[text] Level 3 · Detailed
+[text] A workflow for building a set
+[text] Pick an anchor track
+[text] Start from the track the set must include, note its Camelot key and BPM, and filter the catalog to its matches.
+[text] Test with the A–B loop
+[text] Loop the outro of one track against the intro of the next in the preview player and listen for the moment the keys settle.
+[text] Shape the energy arc
+[text] Use same-key blends to hold a mood, one-step moves to travel, and a letter switch when the room needs a lift.
+[text] Go deeper, one article at a time
+[text] More precise
+[text] Harmonic mixing with Camelot keys, explained simply
+[text] The short version of the rules, with the catalog pills explained.
+[text] Read the article →
+[text] Detailed · Case
+[text] Meet Nadia Lin: mapping neon cities in sound
+[text] An album whose four tracks share keys and tempos so they chain in a set.
+[text] Kaelen Voss on Subzero Telemetry
+[text] Four tracks between 126 and 130 BPM, built to mix as one descent.
+[text] Try it on real tracks
+[text] Open the catalog, click a Camelot key, and hear the matches line up.
+[text] Open the Catalog
+[text] © 2026 TuneDrop · 100% DRM-Free Audio
+[text] FAQ &amp; Feedback
+[text] Checklist
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Switch to light theme
+[aria-label] Guide contents
+[aria-label] Footer
+[str] dark light
+[str] Harmonic mixing explained: Camelot keys, compatible transitions, BPM ranges and a practical workflow for building a DJ set that flows.
+[str] Segoe UI
+[str] wrap header-in
+[str] theme-icon theme-icon-moon
+[str] btn btn-primary
+[str] wrap footer-in

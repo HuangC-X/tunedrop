@@ -1,0 +1,82 @@
+# formats-guide.html — 81 条
+[text] DRM-Free Music Formats: The Complete Guide | TuneDrop
+[text] Skip to main content
+[text] TuneDrop
+[text] Catalog
+[text] Formats Guide
+[text] Mixing Guide
+[text] Blog
+[text] FAQ
+[text] Dark
+[text] Cornerstone Guide · Music Formats
+[text] DRM-free music formats, explained from the top down.
+[text] This is TuneDrop’s main guide to music formats. Start with the general picture, then go one level deeper at a time — comparison, storage numbers, tags and backups.
+[text] 1 · General
+[text] 2 · More precise
+[text] 3 · Detailed
+[text] Supporting articles
+[text] Level 1 · General
+[text] What a music format actually is
+[text] A format is the way a recording is stored in a file.
+[text] Lossless formats
+[text] (FLAC and WAV) keep every sample of the studio master.
+[text] Lossy formats
+[text] (MP3) discard some audio detail to make the file much smaller.
+[text] On TuneDrop every purchase is
+[text] DRM-free
+[text] and unlocks all three formats in your permanent library, so the choice is never about permission — it is about where the file will live: archive, DJ USB, or phone.
+[text] Level 2 · More precise
+[text] FLAC, WAV and MP3 compared
+[text] Format
+[text] Quality
+[text] Size
+[text] Best for
+[text] FLAC 24-bit
+[text] Lossless, bit-perfect master
+[text] ~18.5 MB/min
+[text] Archiving and DJ libraries
+[text] WAV 24-bit
+[text] Lossless, uncompressed
+[text] ~30.2 MB/min
+[text] CDJs, samplers and DAWs
+[text] MP3 320 kbps
+[text] Lossy, near-transparent
+[text] ~2.4 MB/min
+[text] Phones and small players
+[text] FLAC and WAV hold identical audio; FLAC simply stores it in about half the space. Keep FLAC as the master copy, use WAV where hardware loads uncompressed files fastest, and export MP3 for portable listening.
+[text] Level 3 · Detailed
+[text] Storage, tags and backups in practice
+[text] At an average track length of 5.5 minutes, 40 tracks need roughly
+[text] 0.52 GB as MP3, 3.98 GB as FLAC, or 6.49 GB as WAV
+[text] . Use the
+[text] storage estimator
+[text] on the home page to size a full crate before buying a USB stick or SSD.
+[text] Every TuneDrop file carries title, artist, BPM, Camelot key and cover art, so Rekordbox, Serato, Traktor and Roon read it without extra tagging. Keep three copies of the library — computer, external drive, and one copy elsewhere — because playlists and cue points exist only where you saved them.
+[text] Go deeper, one article at a time
+[text] More precise
+[text] FLAC vs WAV vs MP3: which file should you keep?
+[text] The short decision guide behind the comparison table above.
+[text] Read the article →
+[text] Why DRM-free downloads still matter
+[text] Ownership, disappearing streams, and what a sale pays the artist.
+[text] Detailed
+[text] Back up your music library in three copies
+[text] The 3-2-1 backup rule adapted for a DJ crate.
+[text] Ready to hear the difference?
+[text] Preview any track free, then keep it forever in all three formats.
+[text] Explore the Catalog
+[text] © 2026 TuneDrop · 100% DRM-Free Audio
+[text] FAQ &amp; Feedback
+[text] Checklist
+[aria-label] TuneDrop home
+[aria-label] Main navigation
+[aria-label] Switch to light theme
+[aria-label] Guide contents
+[aria-label] Footer
+[str] dark light
+[str] DRM-free music formats explained: FLAC, WAV and MP3 compared, storage numbers for a DJ crate, tags, backups and how to choose the right file.
+[str] Segoe UI
+[str] wrap header-in
+[str] theme-icon theme-icon-moon
+[str] btn btn-primary
+[str] wrap footer-in
